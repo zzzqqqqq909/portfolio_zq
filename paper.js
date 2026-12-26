@@ -9,6 +9,7 @@
   const inks = ['#ce351d', '#007252'];
   let width, height, timer;
   function drawPrint() {
+    if (document.getElementById("home-page")) return;
     const time = motion.matches ? performance.now() / 1000 : 0;
     ctx.clearRect(0, 0, width, height);
     const pitch = width < 620 ? 8 : 9;
@@ -61,7 +62,48 @@
   const lifetime = 1950;
   let axisX, axisY, pointer, anchor, previous, frame;
 
+  // Keep the active patch small and snap it to the same 5px grid as the homepage.
+  const wake = document.createElement('canvas');
+  wake.className = 'paper__wake';
+  paper.insertBefore(wake,trace);
+  const dots = wake.getContext('2d');
+  const radius = 120;
+  const side = radius*2;
+  wake.width = wake.height = side*2;
+  dots.scale(2,2);
+  let lastWake = 0;
+  function drawWake(now, idle) {
+    if (idle > 820) {
+      wake.hidden = true;
+      return;
+    }
+    if (now - lastWake < 32) return;
+    lastWake = now;
+    wake.hidden = false;
+    const x = Math.round(pointer.x/5)*5;
+    const y = Math.round(pointer.y/5)*5;
+    const phase = Math.floor(now/96);
+    wake.style.transform = 'translate3d('+(x-radius)+'px,'+(y-radius)+'px,0)';
+    dots.clearRect(0,0,side,side);
+    const fade = Math.min(1,(820-idle)/620);
+    for (let j=-radius;j<radius;j+=5) {
+      const stripe = Math.cos((y+j)*.19 + phase*.83);
+      for (let i=-radius;i<radius;i+=5) {
+        const distance = (i*i+j*j)/(radius*radius);
+        if (distance >= 1) continue;
+        const value = Math.sin((x+i)*.73+(y+j)*.41+phase*.7);
+        if (value + stripe*.54 < .09) continue;
+        const strength = (1-distance)**2 * fade;
+        const stretch = stripe>.7 && value>.76;
+        dots.fillStyle = stretch ? '#1647de' : '#232a38';
+        dots.globalAlpha = strength*(.21+.38*value);
+        dots.fillRect(radius+i,radius+j,stretch ? 2+strength*6 : 1,1);
+      }
+    }
+  }
+
   function reset() {
+    wake.hidden = true;
     cancelAnimationFrame(frame);
     frame = 0;
     segments.length = 0;
@@ -111,6 +153,7 @@
   function tick(now) {
     const idle = now - pointer.time;
     if (idle > lifetime + interval + delay) return reset();
+    drawWake(now,idle);
     const follow = 1 - Math.exp(-Math.max(0, now - previous) / 56);
     previous = now;
     axisX += (pointer.x - axisX) * follow;

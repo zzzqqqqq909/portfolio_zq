@@ -78,8 +78,3 @@ body:has(#home-page) .paper__trace { opacity: .67 }
  .home-hero {--wordmark-width:min(68vw,136svh);--wordmark-top:max(96px,16svh)}
  .home-copy {bottom:5vh}
 }
-
-/* All tracks share a start time, including after the first-visit intro. */
-.site.is-hidden .slice-window .home-blue-plane,
-.site.is-hidden .slice-window .slices,
-.site.is-hidden .slice-window .stationary-type { animation:none }

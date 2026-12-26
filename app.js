@@ -36,7 +36,7 @@ const projects = {
   },
   horse: {
     title: '马年贺岁短片', role: 'AI 视频制作\n媒体内容编导',
-    summary: '为长沙交通广播制作竖屏马年贺岁短片，围绕“马上脱单”“开宝马”“职场黑马”完成字面反转。',
+    summary: '为长沙交通广播制作竖屏马年贺岁短片。',
     preview: './assets/work/broadcast.jpg', year: '2026', video: './assets/work/videos/horse-preview.mp4', sound: false,
     media: [['video:./assets/work/videos/horse-preview.mp4', '循环片段｜按照许愿、变化、反应三个节点组织镜头，控制人物位置与动作方向。'], ['./assets/work/broadcast.jpg', '竖屏传播画面。']]
   },
@@ -69,12 +69,12 @@ const projects = {
   },
   chuangjia: {
     title: '创家班', role: '新媒体运营\n内容与物料制作',
-    summary: '参与账号内容运营与封面风格整理，通过两期样本、代表性笔记和主页封面展示工作。',
+    summary: '负责小红书笔记选题、内容制作与主页风格统一。',
     preview: './assets/work/materials/chuangjia/之后.PNG', year: '2024—2025', media: []
   },
   design: {
     title: '视觉设计作品', role: '海报与物料设计\n内容视觉支持',
-    summary: '海报、成绩喜报、公众号封面与活动物料。按原始画幅呈现，并可逐张放大查看。',
+    summary: '设计活动海报、结业证书、公众号封面与成绩喜报。',
     preview: './assets/work/materials/design/汇报演出宣传海报.png', year: '2024—2025', media: []
   }
 };
@@ -87,49 +87,15 @@ const groups = [
 ];
 
 const app = document.querySelector('#app');
-const entry = document.querySelector('#entry');
-const site = document.querySelector('#site');
 const sharedNav = document.querySelector('#shared-nav');
 const sharedNavLinks = [...sharedNav.querySelectorAll('[data-shared-nav]')];
 const contactPanel = document.querySelector('#contact-panel');
 const contactSheet = contactPanel.querySelector('.contact-panel__sheet');
 const contactClose = contactPanel.querySelector('.contact-panel__close');
-const entryButton = document.querySelector('#enter-site');
 let contactTrigger = null;
 let homeMotionCleanup = null;
 let designPreviewTimer = null;
 let workMediaCleanup = null;
-
-function enterSite() {
-  if (entry.classList.contains('is-opening')) return;
-  entry.classList.add('is-opening');
-  site.classList.remove('is-hidden');
-  sessionStorage.setItem('zq-entered', '1');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(() => {
-    entry.hidden = true;
-    entry.classList.remove('is-opening');
-  }, reduced ? 260 : 1460);
-}
-
-entryButton.addEventListener('click', enterSite);
-entryButton.addEventListener('pointermove', (event) => {
-  if (event.pointerType === 'touch' || entry.classList.contains('is-opening')) return;
-  const nx = event.clientX / window.innerWidth - .5;
-  const ny = event.clientY / window.innerHeight - .5;
-  entry.style.setProperty('--entry-x', `${(nx * 14).toFixed(2)}px`);
-  entry.style.setProperty('--entry-y', `${(ny * 10).toFixed(2)}px`);
-  entry.style.setProperty('--entry-r', `${(nx * 1.8).toFixed(2)}deg`);
-});
-entryButton.addEventListener('pointerleave', () => {
-  entry.style.setProperty('--entry-x', '0px');
-  entry.style.setProperty('--entry-y', '0px');
-  entry.style.setProperty('--entry-r', '0deg');
-});
-if (sessionStorage.getItem('zq-entered')) {
-  entry.hidden = true;
-  site.classList.remove('is-hidden');
-}
 
 function positionContact(trigger) {
   if (!trigger || window.innerWidth <= 620) {
@@ -365,7 +331,7 @@ function projectGallery(id, project) {
   }
   if (id === 'flova') {
     const root = './assets/work/evidence';
-    return `<div class="case-section"><p class="case-eyebrow">01 / SCHEDULE</p><h2>执行时间表</h2><p>按平台排列策划、达人确认、内容审核和发布节点，让不同人的工作落在同一条时间线上。</p><div class="evidence-snapshot evidence-snapshot--timeline">${mediaFigure(`${root}/flova-timeline.png`,'原执行时间表节选 · 平台 × 执行板块 × 日期')}</div><p class="case-note">重点是表格的协作结构；具体任务仅保留局部示例。</p></div>
+    return `<div class="case-section"><p class="case-eyebrow">01 / SCHEDULE</p><h2>执行时间表</h2><p>按平台排列策划、达人确认、内容审核和发布节点，让不同人的工作落在同一条时间线上。</p><div class="evidence-snapshot evidence-snapshot--timeline">${mediaFigure(`${root}/flova-timeline.png`,'原执行表节选')}</div></div>
       <div class="case-section"><p class="case-eyebrow">02 / CONTENT PLAN</p><h2>内容规划表</h2><p>把平台、内容方向、创作者类型和交付状态放进同一张表，便于核对每条内容由谁制作、何时发布。</p><div class="evidence-snapshot evidence-snapshot--plan">${mediaFigure(`${root}/flova-content-plan.png`,'原内容规划表节选 · 显示栏目与行列结构')}</div></div>
       <div class="case-section"><p class="case-eyebrow">03 / CREATOR BRIEF</p><h2>创作者 Brief</h2><p>将项目背景、创作要求、产品信息与发布规范集中到一份文档，减少创作者反复询问和团队重复解释。</p><div class="brief-structure"><span>BRIEF STRUCTURE</span><ol><li>项目背景</li><li>创作需求</li><li>产品定位与信息点</li><li>发布平台与时间</li><li>内容注意事项</li></ol><small>依据原工作文档整理，页面遮住了顶部协作者信息。</small></div><div class="brief-overview"><img src="${root}/flova-brief-overview.png" alt="创作者 Brief 原文档的结构节选" loading="lazy"><span class="brief-overview__mask" aria-hidden="true"></span></div><p class="case-note">原文档结构节选 · 上方为整体。</p><div class="brief-focus" role="img" aria-label="原 Brief 中创作需求栏目的局部放大"></div><p class="case-note">创作需求栏目 · 原文档局部放大。</p></div>`;
   }
@@ -376,17 +342,79 @@ function projectGallery(id, project) {
       <div class="case-section"><p class="case-eyebrow">03 / TAKEAWAYS</p><h2>传播趋势与项目启示</h2><p>报告最后把观察落到传播设计：明确目标，找到内容入口，再让兴趣转化为理解、信任和行动。</p><div class="waic-takeaways"><div><b>01</b><span>让人看见</span><small>用可感知的动作、角色或真实人物进入大众视野。</small></div><div><b>02</b><span>让人看懂</span><small>从使用场景与问题出发，降低技术理解门槛。</small></div><div><b>03</b><span>让人行动</span><small>让互动有值得分享的结果，并与品牌和产品关联。</small></div></div>${mediaFigure(`${root}/waic-feishu-conclusion.png`,'飞书报告节选 · 传播趋势与后续项目启示')}</div>`;
   }
   if (id === 'yimu') {
-    return `<div class="case-section"><p class="case-eyebrow">01 / CONTENT FRAMEWORK</p><h2>一目科技社媒策划</h2><p>原策划文档从角色设定、栏目规划延伸到分集内容和平台运营。下方保留真实目录结构。</p>${mediaFigure('./assets/work/evidence/yimu-outline.png','一目科技社媒策划目录 · 原文档节选')}</div><div class="case-section"><p class="case-eyebrow">02 / STRATEGY</p><h2>官号内容策略</h2><p>视触觉传感器不容易直接被看见。方案用技术演示建立可信度，再让“一手”的工作日常把抽象能力带入具体情境。</p><div class="yimu-strategy"><div><span>TECH / 给行业看</span><strong>技术演示</strong><p>实验、原始数据与真实任务，说明触觉能力如何工作。</p></div><div><span>STORY / 给大众看</span><strong>一手的日常</strong><p>让机器人实习生在职场情境里遇到需要触觉解决的问题。</p></div><div class="yimu-strategy__result"><span>ONE ACCOUNT / 两条内容线</span><strong>一目科技官号</strong><p>专业内容支撑信任；角色剧情降低理解门槛。两者共用同一个世界观。</p></div></div></div><div class="case-section"><p class="case-eyebrow">03 / EPISODE OUTLINE</p><h2>《一手的触觉迭代日志》</h2><p>把真实触觉能力放进“实习手”的成长故事。笑点来自机器逻辑与人类日常的错位，技术始终是剧情的原因。</p><div class="episode-list"><article><span>EP 01</span><h3>公司缺人手，所以招了我</h3><p>老板关闭外部视觉，一手通过指腹里的触觉图像完成面试测试。</p></article><article><span>EP 02</span><h3>我的工程师爸爸</h3><p>工程师像介绍孩子一样说起一手的成长，同时拿出结构、测试和产线数据。</p></article><article><span>EP 04</span><h3>摸出十三幺，重生之我是雀王</h3><p>公司团建时，一手仅靠麻将牌表面的细微凹凸与纹理找出十三幺。</p></article></div><p class="case-note">以上为策划方案中的分集梗概节选，非已发布成片。</p></div>`;
+    const episodes = [
+      ['公司缺人手，所以招了我', '面试时，老板关掉外部视觉。一手靠指腹里的触觉图像通过了测试。'],
+      ['我的工程师爸爸', '工程师爸爸翻开一手的成长记录，里面全是结构图、测试结果和产线数据。'],
+      ['老员工想跑路？被实习手识破', '大扫除时，一手察觉奖杯正在悄悄滑动，赶在它掉下去之前扶稳了它。'],
+      ['摸出十三幺，重生之我是雀王', '公司团建，一手靠牌面上细微的凹凸和纹理，从一堆麻将里摸出了十三幺。'],
+      ['握紧是执念，松弛才是分寸', '软的捏变形，滑的又抓不住。一手开始练习给不同的物品用不同的力。'],
+      ['过往所有阅历，撑不起下一次相逢', '工程师爸爸不断换上陌生材料。一手得重新摸一遍，判断软硬、粗糙度和弹性。'],
+      ['纵世事冷暖更迭，本心不曾偏移半分', '轮岗到低温环境，一手要在温度变化后，依然像常温下一样准确地判断和抓取。'],
+      ['我给老板量体温，他红温了', '老板递来一支细小易碎的透明体温计。一手靠指腹感知压力，调整握姿，稳稳递回去。'],
+      ['转正附加题，我跟这堆拼豆拼了！', '转正考核加了一场拼豆大赛。一手要把毫米大小的塑料颗粒一颗颗拼成作品。'],
+      ['转正前一周，我找出一个内鬼', '一批样件看起来一模一样。一手逐个按压，靠受力和形变的差异找出装配异常的那一个。'],
+      ['实习最后一天，收到一封只有手能读的信', '一手沿着纸上的微小凸点和纹理一路摸过去，读出了自己的转正通知。']
+    ];
+    const stages = {0: '第一个月 · 入职', 4: '第二个月 · 成长', 7: '第三个月 · 转正'};
+    const outline = episodes.map(([title, synopsis], i) => `
+      ${stages[i] ? `<h3>${stages[i]}</h3>` : ''}
+      <article><span>EP ${String(i+1).padStart(2,'0')}</span>
+        <div><h4>${title}</h4><p>${synopsis}</p></div>
+      </article>`).join('');
+    return `<div class="case-section"><p class="case-eyebrow">01 / CONTENT FRAMEWORK</p><h2>一目科技社媒策划</h2><p>原策划文档从角色设定、栏目规划延伸到分集内容和平台运营。下方保留真实目录结构。</p>${mediaFigure('./assets/work/evidence/yimu-outline.png','一目科技社媒策划目录 · 原文档节选')}</div><div class="case-section"><p class="case-eyebrow">02 / STRATEGY</p><h2>官号内容策略</h2><p>视触觉传感器不容易直接被看见。方案用技术演示建立可信度，再让“一手”的工作日常把抽象能力带入具体情境。</p><div class="yimu-strategy"><div><span>TECH / 给行业看</span><strong>技术演示</strong><p>实验、原始数据与真实任务，说明触觉能力如何工作。</p></div><div><span>STORY / 给大众看</span><strong>一手的日常</strong><p>让机器人实习生在职场情境里遇到需要触觉解决的问题。</p></div><div class="yimu-strategy__result"><span>ONE ACCOUNT / 两条内容线</span><strong>一目科技官号</strong><p>专业内容支撑信任；角色剧情降低理解门槛。两者共用同一个世界观。</p></div></div></div>
+      <section class="case-section yimu-episodes">
+        <p class="case-eyebrow">03 / EPISODE OUTLINE</p>
+        <h2>《一手的触觉迭代日志》</h2>
+        <p>一只刚离开实验室的机器手，入职一目科技。它有 90 天时间争取转正。</p>
+        <div class="episode-list">${outline}</div>
+      </section>
+      <section class="case-section yimu-feedback">
+        <h2>被客户认可</h2>
+        <img src="./assets/work/evidence/yimu-feedback.png" loading="lazy" width="920" height="267" alt="项目群反馈，客户选中了一手 IP 规划。">
+      </section>`;
   }
   if (id === 'chuangjia') {
     const root = './assets/work/materials/chuangjia';
     const posts = ['IMG_3272.jpg','IMG_3273.jpg','IMG_3271.jpg','IMG_3274.jpg','IMG_3275.PNG','IMG_3277.jpg','IMG_3276.jpg'];
-    const visual = ['IMG_3284.PNG','IMG_3285.PNG','IMG_3291.PNG','IMG_3287.PNG','IMG_3286.PNG','IMG_3283.PNG'];
-    return `<div class="case-section"><p class="case-eyebrow">01 / ACCOUNT CHANGE</p><h2>账号内容变化</h2><p>选取 2025 年 6 月与 12 月的主页笔记样本，展示运营期内选题、封面与阅读表现的变化。不同笔记的数字只作为样本，不作为整体增长率。</p><div class="comparison-grid"><div>${mediaFigure(`${root}/之前.PNG`,'2025.06 · 早期账号内容样本','comparison-item')}<p class="comparison-metric">样本阅读　28 / 49　·　点赞　2 / 2</p></div><div>${mediaFigure(`${root}/之后.PNG`,'2025.12 · 运营期账号内容样本','comparison-item')}<p class="comparison-metric">样本阅读　198 / 385　·　点赞　4 / 6</p></div></div></div><div class="case-section"><p class="case-eyebrow">02 / POSTS</p><h2>代表性高赞笔记</h2><p>从具体内容看选题、封面与表达。点击可查看完整截图。</p><div class="material-grid material-grid--posts">${posts.map((name,i)=>mediaFigure(`${root}/posts/${name}`,`创家班笔记 ${String(i+1).padStart(2,'0')}`)).join('')}</div></div><div class="case-section"><p class="case-eyebrow">03 / PROFILE</p><h2>主页封面风格</h2><p>用一致的标题层级和封面节奏组织不同主题，让读者扫过主页时能更快辨认内容。</p><div class="material-grid material-grid--visual">${visual.map((name,i)=>mediaFigure(`${root}/visual/${name}`,`小红书主页封面示例 ${String(i+1).padStart(2,'0')}`)).join('')}</div></div>`;
+    const eye = '<svg aria-hidden="true" viewBox="0 0 24 16" width="16" height="12" fill="currentColor"><path fill-rule="evenodd" d="M0 8Q12 -8 24 8Q12 24 0 8M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0"/></svg>';
+    const readings = [['之前','2025.06','28 / 49'],['之后','2025.12','198 / 385']];
+    const profiles = [3288,3285];
+    return `<section class="case-section">
+        <p class="case-eyebrow">01 / ACCOUNT CHANGE</p>
+        <h2>账号内容变化</h2><p>接手账号后，数据有显著提升。</p>
+        <div class="comparison-grid">${readings.map(([file, date, count]) => `
+          <div>${mediaFigure(`${root}/${file}.PNG`, date, 'comparison-item')}
+            <p class="comparison-metric">阅读量 ${eye} ${count}</p>
+          </div>`).join('')}
+        </div>
+      </section>
+      <section class="case-section">
+        <p class="case-eyebrow">02 / POSTS</p><h2>代表性笔记</h2>
+        <div class="material-grid material-grid--posts">${posts.map((name,i)=>mediaFigure(`${root}/posts/${name}`,`创家班笔记 ${String(i+1).padStart(2,'0')}`)).join('')}</div>
+      </section>
+      <section class="case-section">
+        <p class="case-eyebrow">03 / PROFILE</p><h2>统一账号主页风格</h2>
+        <div class="comparison-grid profile-pair">${profiles.map((n,i)=>mediaFigure(`${root}/visual/IMG_${n}.PNG`, i ? '统一后' : '统一前')).join('')}</div>
+      </section>`;
   }
   if (id === 'design') {
-    const designs = ['视频号直播宣传海报1.png','视频号直播宣传海报2.png','视频号直播宣传海报3.png','成绩喜报1.png','成绩喜报2.jpg','成绩喜报3.png','成绩喜报4.png','招生会场易拉宝设计.png','汇报演出宣传海报.png','奖状设计（正面）.png','奖状设计（背面）.png','公众号封面1.png','公众号封面2.png','公众号封面3.png','公众号封面4.png'];
-    return `<div class="case-section"><p class="case-eyebrow">SELECTED DESIGN</p><h2>视觉设计作品</h2><p>不同用途的作品以原始画幅错落铺开，点击任何一张都能看完整画面。</p><div class="material-grid material-grid--design">${designs.map(name=>mediaFigure(`./assets/work/materials/design/${name}`,name.replace(/\.(png|jpg)$/i,''))).join('')}</div></div>`;
+    const root = './assets/work/materials/design';
+    const sets = [
+      ['活动宣传', [['汇报演出宣传海报.png','汇报演出海报'], ['招生会场易拉宝设计.png','招生会场易拉宝']]],
+      ['结业证书', [['奖状设计（正面）.png','正面'], ['奖状设计（背面）.png','背面']]],
+      ['公众号封面', ['留名','年华正好','站在光里说话','裂变之间'].map((title,i)=>[`公众号封面${i+1}.png`,title])],
+      ['成绩喜报', [1,2,3,4].map(i=>[`成绩喜报${i}.${i===2?'jpg':'png'}`,`成绩喜报 0${i}`])],
+      ['视频号直播海报', [1,2,3].map(i=>[`视频号直播宣传海报${i}.png`,`直播海报 0${i}`])]
+    ];
+    return `<div class="case-section design-gallery">
+      <p class="case-eyebrow">SELECTED DESIGN</p><h2>视觉设计作品</h2>
+      ${sets.map(([title,files])=>`<section class="design-set">
+        <h3>${title}</h3>
+        <div class="material-grid material-grid--design${files.length===3?' design-trio':''}">
+          ${files.map(([file,caption])=>mediaFigure(`${root}/${file}`,caption)).join('')}
+        </div>
+      </section>`).join('')}
+    </div>`;
   }
   return project.media.map(m => mediaFigure(m[0], m[1])).join('');
 }
@@ -413,7 +441,7 @@ function render() {
   clearInterval(designPreviewTimer);
   designPreviewTimer = null;
   if (workMediaCleanup) { workMediaCleanup(); workMediaCleanup = null; }
-  updateSharedNav(route);
+  portfolioMotion.navigate(sharedNav, () => updateSharedNav(route));
   if (route === 'home') app.innerHTML = homeTemplate();
   else if (route === 'experience') app.innerHTML = experienceTemplate();
   else if (route === 'work') app.innerHTML = workTemplate();
@@ -430,6 +458,7 @@ function render() {
       stopLetters?.();
     };
   }
+  portfolioMotion.arrive(app);
   app.focus({ preventScroll: true });
 }
 
@@ -441,14 +470,12 @@ function setPreview(id) {
   if (preview.dataset.project !== id) {
     clearInterval(designPreviewTimer);
     designPreviewTimer = null;
-  }
-  if (preview.dataset.project !== id) {
+    const index = groups.flatMap(group => group.ids).indexOf(id) + 1;
+    portfolioMotion.roll(document.querySelector('.work-head__count'), 0, String(index).padStart(2,'0'));
     preview.dataset.project = id;
     preview.setAttribute('aria-label', `打开${p.title}详情`);
     preview.querySelector('.work-preview__media').innerHTML = previewMarkup(id);
-    preview.classList.remove('is-changing');
-    void preview.offsetWidth;
-    preview.classList.add('is-changing');
+    portfolioMotion.preview(preview);
   }
   preview.hidden = false;
   document.querySelector('#work-index').hidden = true;
@@ -552,7 +579,7 @@ function bindPageInteractions() {
     group.querySelector('.work-group__items').inert = !open;
   });
   syncWorkGroups();
-  mobileWork.addEventListener('change', syncWorkGroups);
+  if (workGroups.length) mobileWork.addEventListener('change', syncWorkGroups);
   if (workGroups.length) workMediaCleanup = () => mobileWork.removeEventListener('change', syncWorkGroups);
   workGroups.forEach(group => {
     const button = group.querySelector('.work-group__button');
@@ -580,7 +607,7 @@ function bindPageInteractions() {
   });
   const workPreview = document.querySelector('#work-preview');
   workPreview?.addEventListener('pointerenter', () => {
-    if (workPreview.dataset.project !== 'design' || designPreviewTimer) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || workPreview.dataset.project !== 'design' || designPreviewTimer) return;
     const slides = [
       ['./assets/work/materials/design/汇报演出宣传海报.png', '汇报演出宣传海报'],
       ['./assets/work/materials/design/公众号封面1.png', '公众号封面'],
@@ -592,7 +619,7 @@ function bindPageInteractions() {
       index = (index + 1) % slides.length;
       const img = workPreview.querySelector('[data-design-image]');
       const count = workPreview.querySelector('.preview-design i');
-      if (img) { img.src = slides[index][0]; img.alt = slides[index][1]; }
+      if (img) { img.src = slides[index][0]; img.alt = slides[index][1]; portfolioMotion.preview(workPreview); }
       if (count) count.textContent = `${String(index + 1).padStart(2,'0')} / 03`;
     }, 1600);
   });
