@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="邹琦的个人作品集：AIGC 应用、营销策划、新媒体运营与视觉设计。" />
+    <meta name="theme-color" content="#f4f1eb" />
+    <meta property="og:title" content="邹琦｜个人作品集" />
+    <meta property="og:description" content="AIGC 应用、营销策划、新媒体运营与视觉设计作品。" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./home-motion.css" />
+    <title>邹琦｜Portfolio</title>
+  </head>
+  <body>
+    <div class="paper" aria-hidden="true">
+      <canvas class="paper__print"></canvas>
+      <div class="paper__axis paper__axis--x"></div>
+      <div class="paper__axis paper__axis--y"></div>
+      <svg class="paper__trace" width="100%" height="100%"></svg>
+    </div>
+
+    <div class="entry" id="entry" aria-label="进入邹琦的作品集">
+      <button class="entry__button" id="enter-site" type="button" aria-label="进入作品集">
+        <span class="entry__art" aria-hidden="true">
+          <span class="entry__plane"></span>
+          <svg class="entry__stroke" viewBox="0 0 720 260">
+            <defs>
+              <linearGradient id="entry-pencil-ink" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#1747e6" stop-opacity=".28" />
+                <stop offset=".18" stop-color="#1747e6" stop-opacity=".96" />
+                <stop offset=".56" stop-color="#1747e6" stop-opacity=".7" />
+                <stop offset=".82" stop-color="#1747e6" stop-opacity="1" />
+                <stop offset="1" stop-color="#1747e6" stop-opacity=".24" />
+              </linearGradient>
+              <filter id="entry-dry-pencil" x="-10%" y="-30%" width="120%" height="160%">
+                <feTurbulence type="fractalNoise" baseFrequency=".11 .78" numOctaves="1" seed="19" result="grain" />
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -1.12" result="dry" />
+                <feComposite in="SourceGraphic" in2="dry" operator="in" result="broken" />
+                <feDisplacementMap in="broken" in2="grain" scale="1.1" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+            <path class="entry__stroke-drag" pathLength="1" d="M74 190C213 171 360 109 646 64" />
+            <path class="entry__stroke-core" pathLength="1" d="M74 190C213 171 360 109 646 64" />
+            <g class="entry__dust">
+              <circle cx="245" cy="152" r="2.5" /><circle cx="270" cy="144" r="1.5" />
+              <circle cx="306" cy="130" r="3" /><circle cx="339" cy="119" r="1.8" />
+              <circle cx="382" cy="105" r="2.2" /><circle cx="421" cy="95" r="1.3" />
+              <circle cx="459" cy="87" r="2.7" /><circle cx="494" cy="81" r="1.6" />
+            </g>
+          </svg>
+        </span>
+        <span class="entry__hint">MOVE · CLICK TO ENTER</span>
+      </button>
+    </div>
+
+    <div id="site" class="site is-hidden">
+      <nav class="shared-nav shared-nav--home" id="shared-nav" aria-label="主要导航">
+        <a href="#home" data-shared-nav="home">Home</a>
+        <a href="#experience" data-shared-nav="experience">Experience</a>
+        <a href="#work" data-shared-nav="work">Work</a>
+      </nav>
+
+      <main id="app" tabindex="-1"></main>
+
+      <aside class="contact-panel" id="contact-panel" aria-hidden="true">
+        <button class="contact-panel__backdrop" data-close-contact aria-label="关闭联系面板"></button>
+        <div class="contact-panel__sheet" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+          <button class="contact-panel__close" data-close-contact type="button" aria-label="关闭">×</button>
+          <p class="eyebrow">CONTACT</p>
+          <h2 id="contact-title">期待和你聊聊。</h2>
+          <p>如果你对我的经历或作品感兴趣，欢迎通过以下方式联系。</p>
+          <div class="contact-panel__links">
+            <span>EMAIL · 待补充</span>
+            <a href="./assets/邹琦简历.pdf" download>DOWNLOAD CV ↗</a>
+          </div>
+          <p class="contact-panel__note">邮箱暂为占位信息，发布前可替换为你的真实联系方式。</p>
+        </div>
+      </aside>
+    </div>
+
+    <noscript>请启用 JavaScript 浏览这个作品集。</noscript>
+    <script src="./paper.js" defer></script>
+    <script src="./home-motion.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+body:has(#home-page) .paper__print { display:none }
+body:has(#home-page) .paper__axis { background: #2537496b }
+body:has(#home-page) .paper__trace { opacity: .67 }
+.home-hero {
+  --wordmark-left: 5vw;
+  --wordmark-width: min(76vw, 136svh);
+  --wordmark-top: max(101px, calc(28svh - min(5.8vw, 10.5svh)));
+  --home-ink: #202226;
+  --plane-left: 46vw;
+  --plane-width: 41vw;
+  --plane-top: max(104px,16svh);
+  --plane-height: calc(100% - var(--plane-top));
+  --accent: #1647de;
+  --coal: #232323;
+  --marine: #1337a9;
+  min-height:max(100svh, 640px);
+}
+.home-wordmark svg { stroke-width:9.5; stroke-linecap:butt; stroke-linejoin:miter }
+.home-wordmark--paper { color:#f5f3ef }
+.home-portrait {
+  width:min(28vw,43svh);
+  left:65.5%; bottom:-2svh;
+  translate:-50% 0;
+}
+.signal-print {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  mask-image:linear-gradient(100deg,#0009 0%,#000 41%,#000a 74%,#000);
+}
+.slice-window {
+  position:absolute; left:var(--plane-left); top:var(--plane-top);
+  width:var(--plane-width); height:var(--plane-height); pointer-events:none;
+  overflow:hidden;
+  clip-path:polygon(0 13%,12% 13%,12% 6%,31% 6%,31% 0,76% 0,76% 8%,92% 8%,92% 14%,100% 14%,100% 100%,0 100%);
+}
+.slice-window.back {z-index:0}
+.slice-window.solid {z-index:2}
+.slice-window.face {z-index:3; mask-image:linear-gradient(transparent 0%,#0004 23%,#000 34%)}
+.slices, .slice-window .home-blue-plane {
+  position:absolute; left:0; top:0; width:100%; height:200%; animation:none;
+}
+.slice-window .home-blue-plane { clip-path:url(#blue-slices) }
+.stationary-type {position:absolute; inset:0}
+.slices i {position:absolute; display:block; background:var(--accent)}
+.slices .smoke {background:#24242432}
+.slices .tint {background:#1647de42}
+.slices .lines {background:repeating-linear-gradient(to bottom,var(--accent) 0px 1.5px,transparent 1.5px 3px)}
+.slices .shadow {background:repeating-linear-gradient(to bottom,var(--coal) 0px 1px,transparent 1px 3px)}
+.slices .light {background:repeating-linear-gradient(to bottom,#faf9f4b0 0px 1px,transparent 1px 3px)}
+.home-copy {left:5.8vw; top:auto; bottom:8.2vh}
+.home-mark {top:5vh; left:5.5vw}
+@keyframes ascend {to {transform:translateY(-50%)}}
+@keyframes hold-type {to {transform:translateY(50%)}}
+@media(prefers-reduced-motion:no-preference) {
+  .slice-window .slices, .slice-window .home-blue-plane, .stationary-type {
+    animation:ascend 40s linear infinite;
+  }
+  .stationary-type {animation-name:hold-type}
+}
+@media(min-width:621px) and (max-aspect-ratio: 6/5) {
+ .home-portrait {width:40vw; left:68%}
+ .home-hero {--plane-left:43vw; --plane-width:54vw; --wordmark-width:83vw; --wordmark-top:28svh; --plane-top:22svh}
+ .home-copy {width:36vw}
+}
+@media(max-width:620px) {
+ .home-hero {--wordmark-left:4vw;--wordmark-width:84vw;--wordmark-top:max(143px,19svh);
+  --plane-left:46vw; --plane-top:calc(var(--wordmark-top) + 34vw); --plane-width:61vw;
+  min-height:max(100svh,690px)}
+ .home-portrait {
+   width:min(69vw,46svh,calc((max(100svh,690px) - var(--wordmark-top) - 47vw - 20px) * .69));
+   left:78%; bottom:-1vh;
+ }
+ .home-mark {top:24px}
+ .home-copy {left:5vw; bottom:5vh; width:40vw}
+ .home-intro {text-wrap:balance; font-size:12px}
+ .home-wordmark svg {stroke-width:10.5}
+}
+@media(min-width:621px) and (min-aspect-ratio: 2/1) {
+ .home-hero {--wordmark-width:min(68vw,136svh);--wordmark-top:max(96px,16svh)}
+ .home-copy {bottom:5vh}
+}
+
+/* All tracks share a start time, including after the first-visit intro. */
+.site.is-hidden .slice-window .home-blue-plane,
+.site.is-hidden .slice-window .slices,
+.site.is-hidden .slice-window .stationary-type { animation:none }
