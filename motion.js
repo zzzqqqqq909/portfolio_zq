@@ -11,7 +11,7 @@ const portfolioMotion = (() => {
     const active = nav.querySelector('.is-active, .is-back') || nav.querySelector('a');
     const rect = active.getBoundingClientRect();
     line.style.left = rect.left + 'px';
-    line.style.top = (rect.bottom - (innerWidth <= 620 ? 8 : 0)) + 'px';
+    line.style.top = (rect.bottom - parseFloat(getComputedStyle(active).paddingBottom)) + 'px';
     line.style.width = rect.width + 'px';
   }
   function settle() {
@@ -34,7 +34,7 @@ const portfolioMotion = (() => {
     if (!before) {
       nodes.forEach((node, i) => moves.push(node.animate(
         [{opacity: 0, translate: '0 15px'}, {opacity: 1, translate: '0 0'}],
-        {duration: 390, delay: i * 36, easing: ease, fill: 'backwards'}
+        {duration: 390, delay: nav.classList.contains('shared-nav--home') ? 840 + i * 32 : i * 36, easing: ease, fill: 'backwards'}
       )));
       return;
     }
@@ -42,6 +42,7 @@ const portfolioMotion = (() => {
     const goingLeft = before[0].left > after[0].left;
     const longMove = Math.abs(before[0].left - after[0].left) > 100;
     nodes.forEach((node, i) => {
+      if (!before[i].width || !after[i].width) return;
       const dx = before[i].left - after[i].left;
       const dy = before[i].top - after[i].top;
       const scale = before[i].width / after[i].width;
@@ -53,32 +54,6 @@ const portfolioMotion = (() => {
       ], {duration: longMove ? 640 : 340, delay: node === line ? 35 : order*48,
           easing: ease, fill:'backwards'}));
     });
-  }
-
-  // The white and black copies must change letters on the very same frame.
-  function typesetLogo(home) {
-    const slots = [...home.querySelectorAll('.home-glyph use')].map(use => {
-      const i = +use.parentNode.dataset.glyph;
-      return {use, i, original:use.getAttribute('href')};
-    });
-    let start;
-    let previous = -1;
-    function step(now) {
-      if (!home.isConnected) return;
-      start ??= now;
-      const elapsed = reduced.matches ? 700 : now - start;
-      const phase = Math.floor(elapsed/65);
-      if (phase !== previous) {
-        previous = phase;
-        for (const {use,i,original} of slots) {
-          const name = (phase < 2 ? 'ppptfflio' : 'poottfiif')[i];
-          const temp = elapsed < 150 + i * 51 && i !== 7;
-          use.setAttribute('href', temp ? '#home-glyph-' + name : original);
-        }
-      }
-      if (elapsed < 620) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
   }
 
   // Visual copies preserve the real text for selection and assistive technology.
@@ -137,8 +112,6 @@ const portfolioMotion = (() => {
 
   function arrive(app, movingTitle) {
     if (reduced.matches) return;
-    const home = app.querySelector('#home-page');
-    if (home) typesetLogo(home);
     const infoDelay = movingTitle ? 405 : 0;
     if (movingTitle) {
       app.querySelector('.project-info').animate(
@@ -146,9 +119,9 @@ const portfolioMotion = (() => {
         {duration: 320, delay: 410, fill: 'backwards', easing: ease}
       );
     }
-    app.querySelectorAll('.work-head h1,.experience-aside h2,.project-title,.project-info h2,.home-work-link span:first-child')
+    app.querySelectorAll('.work-head h1,.experience-aside h2,.project-title,.project-info h2')
       .forEach((el,i) => { if (!movingTitle || !el.matches('.project-title')) rebuild(el,infoDelay+i*48); });
-    app.querySelectorAll('.experience-item,.experience-aside p,.project-info p,.home-copy > p,.work-index__list > div,.project-title')
+    app.querySelectorAll('.experience-item,.experience-aside p,.project-info p,.work-index__list > div,.project-title')
       .forEach((el,i) => {
         if (el.querySelector('.type-word') || (movingTitle && el.matches('.project-title'))) return;
         el.animate([
@@ -159,9 +132,12 @@ const portfolioMotion = (() => {
     app.querySelectorAll('.work-head__count,.work-group__button > span:first-child').forEach((el,i) => roll(el, i*55));
   }
 
+  const scrollArea = document.getElementById('app');
   // Read actual character positions, including wrapped lines and proportional spaces.
   function measureTitle(element) {
     if (!element || reduced.matches || !Intl.Segmenter) return null;
+    const box = element.getBoundingClientRect();
+    if (box.bottom < scrollArea.getBoundingClientRect().top || box.top > innerHeight) return null;
     const node = element.firstChild;
     if (!node || node.nodeType !== Node.TEXT_NODE) return null;
     const style = getComputedStyle(element);
@@ -197,7 +173,7 @@ const portfolioMotion = (() => {
     layer.setAttribute('aria-hidden', 'true');
     document.body.append(layer);
     target.style.visibility = 'hidden';
-    const active = {layer, target, scroll: scrollY};
+    const active = {layer, target, scroll: scrollArea.scrollTop};
     flight = active;
     const motions = to.map((end, i) => {
       const start = from[i];
@@ -238,8 +214,8 @@ const portfolioMotion = (() => {
   }
 
   window.addEventListener('resize', cancelTitle);
-  window.addEventListener('scroll', () => {
-    if (flight && scrollY !== flight.scroll) cancelTitle();
+  scrollArea.addEventListener('scroll', () => {
+    if (flight && scrollArea.scrollTop !== flight.scroll) cancelTitle();
   }, {passive: true});
   reduced.addEventListener('change', cancelTitle);
   return {navigate, arrive, moveTitle, measureTitle, cancelTitle, roll};

@@ -215,7 +215,6 @@ function contactMark(modifier = '') {
 function updateSharedNav(route) {
   const active = route === 'project' ? 'work' : route;
   sharedNav.className = 'shared-nav shared-nav--' + active;
-  sharedNav.inert = route === 'home';
   sharedNavLinks.forEach(link => {
     const selected = link.dataset.sharedNav === active;
     link.classList.toggle('is-active', selected);
@@ -227,42 +226,28 @@ function updateSharedNav(route) {
   back.href = ['redland','wonder','vproject'].includes(currentProject) ? '#project/proposal' : '#work';
 }
 
-const wordmarkLayouts = {
-  desktop: {
-    viewBox: '0 0 1422 220',
-    glyphs: [
-      ['p', 0, 0], ['o', 172, 0], ['r', 348, 0], ['t', 522, 0],
-      ['f', 698, 0], ['o', 851, 0], ['l', 1027, 0], ['i', 1129, 0], ['o', 1236, 0]
-    ]
-  },
-  mobile: {
-    viewBox: '0 0 760 455',
-    glyphs: [
-      ['p', 0, 0], ['o', 178, 0], ['r', 366, 0], ['t', 558, 0],
-      ['f', 0, 232], ['o', 150, 232], ['l', 339, 232], ['i', 486, 232], ['o', 574, 232]
-    ]
-  }
-};
-
-function wordmarkSvg(layoutName) {
-  const layout = wordmarkLayouts[layoutName];
-  const glyphs = layout.glyphs.map(([name, x, y], index) =>
-    `<g class="home-glyph" data-glyph="${index}"><use href="#home-glyph-${name}" transform="translate(${x} ${y})" /></g>`
+function wordmarkSvg() {
+  const letters = [
+    ['p',0], ['o',172], ['r',348], ['t',522], ['f',698],
+    ['o',851], ['l',1027], ['i',1129], ['o',1236]
+  ];
+  const glyphs = letters.map(([name, x], index) =>
+    `<g class="home-glyph" data-glyph="${index}"><use href="#home-glyph-${name}" transform="translate(${x} 0)" /></g>`
   ).join('');
-  return `<svg class="home-wordmark__${layoutName}" viewBox="${layout.viewBox}">${glyphs}</svg>`;
+  return `<svg viewBox="0 0 1422 220">${glyphs}</svg>`;
 }
 
 function homeTemplate() {
   return `<section class="page home-hero route-enter" id="home-page">
     <svg class="home-glyph-defs" aria-hidden="true">
       <defs>
-        <g id="home-glyph-p"><path d="M16 207V18H94C139 18 161 38 161 74S138 131 94 131H16"/></g>
-        <g id="home-glyph-o"><path d="M91 15C145 15 173 52 173 110S145 205 91 205 9 168 9 110 37 15 91 15Z"/></g>
-        <g id="home-glyph-r"><path d="M15 207V18H99C138 18 160 38 160 73S138 126 99 126H15M94 126L163 207"/></g>
+        <g id="home-glyph-p"><path d="M16 207V18H81C132 18 161 45 161 92S132 166 81 166H16"/></g>
+        <g id="home-glyph-o"><path d="M91 16C138 16 173 56 173 112S138 209 91 209 9 169 9 112 44 16 91 16Z"/></g>
+        <g id="home-glyph-r"><path d="M15 207V18H81C132 18 160 45 160 92S132 166 81 166H15M93 166L165 207"/></g>
         <g id="home-glyph-t"><path d="M4 18H171M87 18V207"/></g>
-        <g id="home-glyph-f"><path d="M18 207V18H158M18 108H134"/></g>
-        <g id="home-glyph-l"><path d="M19 11V200H157"/></g>
-        <g id="home-glyph-i"><path d="M82 11V207"/></g>
+        <g id="home-glyph-f"><path d="M18 207V18H158M18 105H134"/></g>
+        <g id="home-glyph-l"><path d="M19 18V207H157"/></g>
+        <g id="home-glyph-i"><path d="M82 18V207"/></g>
 
       </defs>
     </svg>
@@ -271,22 +256,19 @@ function homeTemplate() {
 
     <h1 class="visually-hidden">Portfolio</h1>
     <div class="home-wordmark home-wordmark--ink" aria-hidden="true">
-      ${wordmarkSvg('desktop')}
-      ${wordmarkSvg('mobile')}
+      ${wordmarkSvg()}
     </div>
 
     <div class="home-blue-plane" aria-hidden="true">
       <div class="home-wordmark home-wordmark--paper">
-        ${wordmarkSvg('desktop')}
-        ${wordmarkSvg('mobile')}
+        ${wordmarkSvg()}
       </div>
     </div>
-
+    <img class="home-portrait" src="./assets/profile-cutout.png" fetchpriority="high" alt="邹琦的黑白肖像" />
     <button class="scroll-cue" data-go="work" aria-label="向下浏览作品"></button>
     <div class="home-copy">
       <p class="home-name">邹琦</p>
-      <p class="home-intro">湖南师范大学戏剧影视文学专业，2028 届本科生。<br />目前正在寻找实习机会。</p>
-      <a class="home-work-link" href="#work"><span>VIEW SELECTED WORK</span><span aria-hidden="true">↘</span></a>
+      <p class="home-intro">湖南师范大学戏剧影视文学专业，<span>2028 届本科生。</span><br />目前正在寻找实习机会。</p>
     </div>
   </section>`;
 }
@@ -297,14 +279,14 @@ function experienceTemplate() {
     <div class="about-scroll" tabindex="0" aria-label="个人经历，循环滚动"><div class="experience-grid">
       <aside class="experience-aside">
         <div><h2>AVAILABLE</h2><p>一周内到岗</p></div>
-        <div><h2>LOCATION</h2><p>现居长沙，可接受异地工作</p></div>
-        <div><h2>EDUCATION</h2><p>湖南师范大学 · 2028届<br>戏剧影视文学</p></div>
+        <div><h2>LOCATION</h2><p>现居长沙<span class="desktop-punctuation">，</span><span class="mobile-line">可接受异地工作</span></p></div>
+        <div><h2>EDUCATION</h2><p><span class="mobile-line">湖南师范大学</span><span class="desktop-punctuation"> · </span>2028届<br>戏剧影视文学</p></div>
       </aside>
       <div class="experience-rule" aria-hidden="true"></div>
       <div class="experience-list">
-        <article class="experience-item"><div><h2>上海种星公司</h2><p class="experience-role">项目执行 / 策划实习生</p><p class="experience-date">2026.07—2026.08</p></div><p class="experience-summary">整合营销提案、AIGC 视觉示意与达人合作执行。<br>Flova AI · 34 位达人完成发布<br>RED LAND、V-Project · 提案视觉生成</p></article>
-        <article class="experience-item"><div><h2>长沙广播电视台</h2><p class="experience-role">AIGC 媒体编导</p><p class="experience-date">2025.12—2026.02</p></div><p class="experience-summary">参与选题、脚本、分镜、生成与成片发布。<br>最高 1800+ 赞 / 2600+ 评论 / 1600+ 收藏</p></article>
-        <article class="experience-item"><div><h2>创家班文化有限公司</h2><p class="experience-role">新媒体运营</p><p class="experience-date">2024.07—2025.12</p></div><p class="experience-summary">负责抖音与小红书内容运营。<br>单篇 5500+ 浏览 / 300+ 赞 / 200+ 收藏</p></article>
+        <article class="experience-item"><div><h2>上海种星公司</h2><p class="experience-role">项目执行 / 策划实习生</p><p class="experience-date">2026.07—2026.08</p></div><p class="experience-summary">整合营销提案、AIGC 视觉示意与<span>达人合作执行。</span><br>Flova AI · <span>34 位达人完成发布</span><br>RED LAND、V-Project · <span>提案视觉生成</span></p></article>
+        <article class="experience-item"><div><h2>长沙广播电视台</h2><p class="experience-role">AIGC 媒体编导</p><p class="experience-date">2025.12—2026.02</p></div><p class="experience-summary">参与选题、脚本、分镜、<span>生成与成片发布。</span><br>最高 <span>1800+ 赞</span><span class="desktop-punctuation"> / </span><span class="mobile-line"><span>2600+ 评论</span> / <span>1600+ 收藏</span></span></p></article>
+        <article class="experience-item"><div><h2>创家班文化有限公司</h2><p class="experience-role">新媒体运营</p><p class="experience-date">2024.07—2025.12</p></div><p class="experience-summary">负责抖音与小红书内容运营。<br>单篇 <span>5500+ 浏览</span><span class="desktop-punctuation"> / </span><span class="mobile-line"><span>300+ 赞</span> / <span>200+ 收藏</span></span></p></article>
       </div>
     </div>
     </div>
@@ -405,7 +387,8 @@ function render() {
   const previous = currentRoute;
   const leaving = app.firstElementChild;
   document.querySelector('.outgoing-page')?.remove();
-  if (leaving && !reducedMotion.matches && pages.includes(previous) && pages.includes(route) && !scrollY) {
+  if (leaving && !reducedMotion.matches && pages.includes(previous) && pages.includes(route) && !app.scrollTop) {
+    const top = app.getBoundingClientRect().top;
     const outgoing = leaving;
     outgoing.classList.remove("page-turn", "route-enter");
     outgoing.classList.add("outgoing-page");
@@ -414,6 +397,8 @@ function render() {
     outgoing.inert = true;
     outgoing.setAttribute('aria-hidden', 'true');
     outgoing.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8';
+    outgoing.style.top = top + 'px';
+    outgoing.style.minHeight = '0';
     const travel = pages.indexOf(route) > pages.indexOf(previous) ? -1 : 1;
     const scroller = outgoing.querySelector('.about-scroll');
     const scrollOffset = leaving.querySelector('.about-scroll')?.scrollTop;
@@ -431,7 +416,7 @@ function render() {
   const link = opening && app.querySelector('.project-link[data-project="' + CSS.escape(id) + '"]');
   const source = opening ? link?.firstElementChild : returning ? app.querySelector('.project-title') : null;
   const from = portfolioMotion.measureTitle(source);
-  if (opening && link) workPosition = { id, scroll: scrollY };
+  if (opening && link) workPosition = { id, scroll: app.scrollTop };
   if (route !== 'project' && !returning) workPosition = null;
   if (contactPanel.classList.contains('is-open')) closeContact();
   homeMotionCleanup?.();
@@ -451,11 +436,11 @@ function render() {
     page.classList.add('page-turn');
     page.style.setProperty('--direction', direction);
   }
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  app.scrollTo({ top: 0, behavior: 'instant' });
   bindPageInteractions();
   const home = app.querySelector('#home-page');
   if (home) {
-    const stopPrint = setupPortrait(home);
+    const stopPrint = setupPortrait(home, !previous && !reducedMotion.matches);
     const stopLetters = setupHomeWordmarkInteraction();
     homeMotionCleanup = () => {
       stopPrint();
@@ -465,7 +450,7 @@ function render() {
   if (route === 'experience' && !reducedMotion.matches) stopLoop = loopExperience();
   if (returning) {
     const button = app.querySelector('[data-project="' + workPosition.id + '"]');
-    window.scrollTo({top: workPosition.scroll, behavior: 'instant'});
+    app.scrollTo({top: workPosition.scroll, behavior: 'instant'});
     button.focus({preventScroll: true, focusVisible: false});
     selectProject(button);
     portfolioMotion.moveTitle(from, button.firstElementChild, true);
@@ -612,8 +597,9 @@ function turnPage(delta) {
   if (document.querySelector('dialog[open], .contact-panel.is-open')) return false;
   const index = pages.indexOf(currentRoute);
   if (index < 0 || !pages[index + delta]) return false;
-  if (delta < 0 && scrollY > 1) return false;
-  if (delta > 0 && scrollY + innerHeight < document.documentElement.scrollHeight - 2) return false;
+  const scroller = app.querySelector('.about-scroll') || app;
+  if (delta < 0 && scroller.scrollTop > 1 && !stopLoop) return false;
+  if (delta > 0 && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 2) return false;
   location.hash = pages[index + delta];
   return true;
 }

@@ -67,20 +67,42 @@ function mountPrint(home) {
   };
 }
 
-function setupPortrait(home) {
+// Collapse each trail into the centre of its letter in the handwritten mark.
+function openSignature(home) {
+  const row = document.createElement('div');
+  row.className = 'opening-letters';
+  row.setAttribute('aria-hidden','true');
+  for (const char of 'ZZZZZZQQQQQQ') {
+    const letter = document.createElement('span');
+    letter.textContent = char;
+    row.append(letter);
+  }
+  home.append(row);
+  home.classList.add('is-opening');
+  const mark = home.querySelector('.home-mark').getBoundingClientRect();
+  const animations = [...row.children].map((el,i) => {
+    const rect = el.getBoundingClientRect();
+    const x = mark.left + mark.width * (i < 6 ? .23 : .74) - rect.left - rect.width/2;
+    const y = mark.top + mark.height/2 - rect.top - rect.height/2;
+    const lag = (i % 6) * 29 + (i >= 6 ? 35 : 0);
+    return el.animate([
+      {opacity: 0},
+      {opacity: 1, offset: .24},
+      {opacity: .16 + (i%6)*.145, transform: 'none', offset: .42},
+      {opacity: .64, offset: .77},
+      {opacity: 0, transform: 'translate('+x+'px,'+y+'px) scale('+mark.height/rect.height+')'}
+    ], {duration: 860-lag, delay: lag, fill: 'both', easing: 'cubic-bezier(.44,.05,.32,1)'});
+  });
+  Promise.allSettled(animations.map(a => a.finished)).then(() => row.remove());
+}
+
+function setupPortrait(home, opening) {
   // Two seamless vertical repeats. Clip both the color and reversed type to the same strips.
-  const black = 'var(--coal)', blue = 'var(--accent)', navy = 'var(--marine)';
+  const black = 'var(--coal)', blue = 'var(--accent)';
   const core = [
-    [34,3,35,4,black],[23,7,48,3,black],
-    [39,11,43,4.5,blue],[18,15.5,55,6,blue],[11,21.5,42,3,navy],
-    [27,25,55,4,black],[33,29,35,2.5,black],
-    [12,34,48,4.5,blue],[24,38.5,61,5,blue],[19,43.5,52,3,blue],
-    [9,48,40,4,black],[17,52,49,3.5,black],
-    [36,55.5,55,5,blue],[24,60.5,48,4,navy],
-    [14,66,57,4.5,blue],[10,70.5,36,3.5,blue],
-    [31,74,49,5,black],[46,79,41,3,black],
-    [19,83.5,55,6,blue],[23,89.5,37,3,blue],
-    [12,94,44,4.5,black]
+    [35,2,40,15,blue],[24,17,38,5,blue],[16,22,40,10,blue],
+    [24,32,43,9,black],[40,41,39,17,blue],[17,58,28,9,black],
+    [22,67,33,6,blue],[22,73,53,14,blue],[39,87,29,13,blue]
   ];
   function windowFor(name, track) {
     const box = document.createElement('div');
@@ -126,19 +148,14 @@ function setupPortrait(home) {
     windowFor(name,track);
   }
   layer('back',[
-    ['smoke',16,6,32,5],['tint',55,9,32,5],['smoke',28,17,29,6],
-    ['smoke',63,21,28,5],['tint',7,27,29,4],['smoke',43,30,31,6],
-    ['tint',11,42,35,5],['smoke',55,46,28,6],['tint',29,53,34,5],
-    ['smoke',8,58,30,6],['tint',61,65,32,5],['smoke',17,72,41,6],
-    ['smoke',56,80,26,5],['tint',13,89,34,7],['smoke',44,95,28,5]
+    ['smoke',26,14,23,6],['tint',56,27,15,6],['smoke',53,77,19,7],
+    ['tint',29,85,30,10],['smoke',12,57,25,6]
   ]);
   layer('face',[
-    ['lines',54,5,25,4],['shadow',15,12,23,4],['light',56,17,27,4],
-    ['shadow',67,23,30,4],['lines',18,26,26,4],['shadow',52,32,28,3.5],
-    ['light',9,36,23,4],['shadow',60,42,30,4],['lines',5,49,30,4],
-    ['shadow',66,57,27,4],['lines',10,63,22,4],['light',51,66,27,4],
-    ['shadow',5,77,35,4],['lines',58,78,33,4],['shadow',11,86,24,4],
-    ['lines',61,91,27,4],['light',30,94,26,4]
+    ['lines upper-lines',54,6,24,4],['lines',22,9,22,8],['shadow',62,21,22,5],['smoke',7,32,20,7],
+    ['lines',1,49,34,5],['tint',60,54,27,10],['shadow',65,65,34,6],
+    ['lines',9,81,20,4],['lines',64,89,29,9]
   ]);
+  if (opening) openSignature(home);
   return mountPrint(home);
 }
