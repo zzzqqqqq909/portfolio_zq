@@ -1,82 +1,105 @@
 const projects = {
   redland: {
-    title: 'Red Land 2.0', role: 'AIGC 视觉生成\n提案视觉支持',
-    summary: '依据完整活动方案，拆解庆生、寻宝、巡游等场景，生成用于提案讨论的视觉示意图。',
-    preview: './assets/work/redland-map.jpg', year: '2026',
-    media: [
-      ['./assets/work/redland-entry.jpg', '一周年庆生会｜将超大 RED LAND 主题蛋糕放入复兴岛露天活动现场。'],
-      ['./assets/work/redland-map.jpg', 'RED LAND 清明上河图｜用连续长卷容纳四大区域、参展 IP 与游园动线。'],
-      ['./assets/work/redland-call.jpg', '心愿突击直播｜以电话动作、存档薯与像素元素说明直播邀请机制。'],
-      ['./assets/work/library/redland-07.png', '上海全城寻宝计划｜将规则整理为可顺着路线阅读的城市任务地图。'],
-      ['./assets/work/library/redland-08.png', '跨 IP 大巡游｜测试大型集结与主花车两类构图。'],
-      ['./assets/work/library/redland-09.png', '薯友试炼场｜把电竞比赛、漫展角色与户外现场放进同一场景。']
-    ]
+    title: 'Red Land 2.0',
+    role: 'AIGC 视觉生成\n提案视觉支持',
+    year: '2026',
+    preview: './assets/work/redland-map.jpg',
+    heading: "小红书漫展　RED LAND 2.0",
+    summaryLabel: "活动场景",
+    summary: "围绕周年庆、城市寻宝和跨 IP 巡游，生成四大展区游园长卷、寻宝路线图及花车巡游效果图，呈现 IP 分布与观众动线。",
   },
   wonder: {
-    title: '抖音美好奇妙夜', role: 'AIGC 视觉生成\n晚会概念支持',
-    summary: '围绕舞台演出、机器人乐队与后台互动体验，将方案中的演出高光转成可讨论的概念画面。',
-    preview: './assets/work/wonder-stage.jpg', year: '2026',
-    media: [
-      ['./assets/work/wonder-stage.jpg', '王力宏与机器人乐队｜从一人清唱到人机合奏的舞台变化。'],
-      ['./assets/work/wonder-ui.jpg', '豆包 AI 音乐点评区｜把实时评分界面放进真实晚会后台环境。'],
-      ['./assets/work/library/wonder-01.png', '舞台概念测试。'],
-      ['./assets/work/library/wonder-06.png', '艺人、机器人与舞台纵深关系测试。']
-    ]
+    title: '抖音美好奇妙夜',
+    role: 'AIGC 视觉生成\n晚会概念支持',
+    year: '2026',
+    preview: './assets/work/wonder-stage.jpg',
+    heading: "抖音晚会　美好奇妙夜",
+    summaryLabel: "舞台预演",
+    summary: "预演王力宏从独唱到与机器人乐队合奏的舞台调度、灯光变化与空间层次，制作后台豆包 AI 音乐点评区效果图。",
   },
   vproject: {
-    title: 'V-Project', role: 'AIGC 视觉生成\n传播创意示意',
-    summary: '为女性向男团养成游戏制作传播创意示意图，让街头采访、粉丝互动与日常直播等玩法能够被团队直接看见。',
-    preview: './assets/work/library/vproject-07.png', year: '2026',
-    media: [
-      ['./assets/work/library/vproject-07.png', '街头采访｜用路人视角呈现成员 MV 的线下讨论场景。'],
-      ['./assets/work/library/vproject-06.png', '日常直播｜模拟成员与粉丝实时互动的直播画面。'],
-      ['./assets/work/library/vproject-10.png', '逆应援饮品券｜把创意转为可持有的线下物料示意。'],
-      ['./assets/work/library/vproject-01.png', '视频来电｜模拟成员向用户发起通话的互动入口。']
-    ]
+    title: 'V-Project',
+    role: 'AIGC 视觉生成\n传播创意示意',
+    year: '2026',
+    preview: './assets/work/library/vproject-07.png',
+    heading: "女性向男团养成游戏　V-Project",
+    summaryLabel: "粉丝互动",
+    summary: "配合虚拟偶像推广提案，分别模拟街头采访、成员直播、逆应援饮品券及视频来电，呈现线下曝光与线上粉丝互动的具体形式。",
   },
   horse: {
-    title: '马年贺岁短片', role: 'AI 视频制作\n媒体内容编导',
-    summary: '为长沙交通广播制作竖屏马年贺岁短片。',
-    preview: './assets/work/broadcast.jpg', year: '2026', video: './assets/work/videos/horse-preview.mp4', sound: false,
-    media: [['video:./assets/work/videos/horse-preview.mp4', '循环片段｜按照许愿、变化、反应三个节点组织镜头，控制人物位置与动作方向。'], ['./assets/work/broadcast.jpg', '竖屏传播画面。']]
+    title: '马年贺岁短片',
+    role: 'AI 视频制作\n媒体内容编导',
+    year: '2026',
+    preview: './assets/work/broadcast.jpg',
+    video: './assets/work/videos/horse-preview.mp4',
+    heading: "长沙交通广播马年贺岁短片",
+    summary: "为长沙交通广播制作竖屏马年贺岁短片。",
+    contribution: "独立完成脚本创作、分镜设计、AI 图像与视频生成及后期剪辑。",
   },
   shanxia: {
-    title: '山下有松广告短片', role: 'AI 广告短片\n课程创作',
-    summary: '以追逐、入画与产品展示为核心，完成一支现代中式气质的 AI 广告短片。',
-    preview: './assets/work/shanxia-scene.png', year: '2026', video: './assets/work/videos/shanxia-preview.mp4', sound: true,
-    media: [['video:./assets/work/videos/shanxia-preview.mp4', '短片预览｜通过关键帧控制人物比例、动作方向与空间关系。'], ['./assets/work/shanxia-scene.png', '现代中式的视觉边界｜竹影、石板路、白墙与低饱和色彩。'], ['./assets/work/shanxia-product.png', '产品展示｜让包袋在人物动作和空间转换中自然出现。']]
+    title: '山下有松广告短片',
+    role: 'AI 广告短片\n课程创作',
+    year: '2026',
+    preview: './assets/work/shanxia-scene.png',
+    video: './assets/work/videos/shanxia-preview.mp4',
+    heading: "山下有松 Songmont 包袋广告短片",
+    summary: "以山下有松包袋为创作对象，完成一支现代中式风格的课程广告短片。",
+    contribution: "独立完成创意构思、分镜、AI 影像生成及剪辑，重点处理人物运动与产品特写之间的镜头衔接。",
   },
   flova: {
-    title: 'Flova AI', role: '整合营销执行\n达人合作推进',
-    summary: '参与整合营销项目执行，负责传播文案、KOC / NPC 内容协同与达人对接，让合作内容按节奏落地。',
-    preview: './assets/work/flova.png', year: '2026',
-    media: []
+    title: 'Flova AI',
+    role: '整合营销执行\n达人合作推进',
+    year: '2026',
+    preview: './assets/work/flova.png',
+    heading: "AI 视频创作平台整合传播　Flova AI",
+    summary: "配合 Flova 1.0 推广，借势 Seedance 2.5 上线节点，通过明星 AI 短片引发社交平台讨论，联动科技媒体和垂类达人扩大品牌声量，强化影视创作者对 Flova 一站式视频创作能力的认知。",
+    contribution: "协助项目组推进整合传播执行，跟进多平台达人合作与内容交付。",
+    outcome: "团队共推动 34 位达人完成发布。",
   },
   waic: {
-    title: 'WAIC 调研报告', role: '行业资料梳理\n调研报告',
-    summary: '研究 WAIC 2026 的展会结构与传播方式，结合平台样本提出后续项目的内容启示。',
-    preview: './assets/work/evidence/waic-feishu-platforms.png', year: '2026', media: []
+    title: 'WAIC 调研报告',
+    role: '行业资料梳理\n调研报告',
+    year: '2026',
+    preview: './assets/work/evidence/waic-feishu-platforms.png',
+    heading: "世界人工智能大会传播调研　WAIC 2026",
+    summary: "结合 AI 产业政策与行业发展阶段，研究 WAIC 从专业展会向大众传播延伸的路径，为后续 AI 品牌的展会营销与内容策划提供参考。",
+    contribution: "梳理大会定位及展馆布局，分析三大平台的官方传播与外围创作者内容，形成调研报告及项目建议。",
   },
   proposal: {
-    title: '创意提案视觉化', role: 'AIGC 视觉生成\n提案概念预演',
-    summary: '把创意团队的场景、机制与传播想法转化为可讨论的视觉示意。包含 Red Land 2.0、抖音美好奇妙夜与 V-Project。',
-    preview: './assets/work/redland-map.jpg', year: '2026', media: []
+    title: '创意提案视觉化',
+    role: 'AIGC 视觉生成\n提案概念预演',
+    year: '2026',
+    preview: './assets/work/redland-map.jpg',
+    heading: "创意提案视觉化",
+    summary: "根据活动及品牌传播提案，用 AI 制作场景概念图、动线图及互动界面。",
   },
   yimu: {
-    title: '一目科技', role: '品牌内容策划\nIP 与官号规划',
-    summary: '围绕“一手”IP 与品牌官号，参与内容方向、视觉物料与栏目形式的策划。',
-    preview: './assets/work/evidence/yimu-outline.png', year: '2025', media: []
+    title: '一目科技',
+    role: '品牌内容策划\nIP 与官号规划',
+    year: '2025',
+    preview: './assets/work/evidence/yimu-outline.png',
+    heading: "具身智能品牌 IP 与官号策划　一目科技",
+    summary: "围绕机器人视触觉技术，面向 AI 科技圈及大众用户规划品牌社交传播。通过技术演示建立专业信任，以系列化 IP 内容降低技术理解门槛，强化一目科技与机器人视触觉的品牌关联。",
+    contribution: "参与官号内容策略、机器手 IP「一手」的人设与栏目规划，策划首季 11 集剧情及对应技术看点。",
   },
   chuangjia: {
-    title: '创家班', role: '新媒体运营\n内容与物料制作',
-    summary: '负责小红书笔记选题、内容制作与主页风格统一。',
-    preview: './assets/work/materials/chuangjia/之后.PNG', year: '2024—2025', media: []
+    title: '创家班',
+    role: '新媒体运营\n内容与物料制作',
+    year: '2024—2025',
+    preview: './assets/work/materials/chuangjia/之后.PNG',
+    heading: "创家班艺考培训账号运营",
+    summary: "聚焦湖南戏剧影视导演方向艺考生，通过小红书和抖音触达目标考生，提升创家班在省内艺考群体中的品牌认知，促进公域流量向招生咨询转化。",
+    contribution: "负责账号定位、选题策划、文案撰写、拍摄与发布，结合创始人曾创创老师的出镜风格，调整内容方向及主页视觉。",
   },
   design: {
-    title: '视觉设计作品', role: '海报与物料设计\n内容视觉支持',
-    summary: '设计活动海报、结业证书、公众号封面与成绩喜报。',
-    preview: './assets/work/materials/design/汇报演出宣传海报.png', year: '2024—2025', media: []
-  }
+    title: '视觉设计作品',
+    role: '海报与物料设计\n内容视觉支持',
+    year: '2024—2025',
+    preview: './assets/work/materials/design/汇报演出宣传海报.png',
+    heading: "创家班品牌视觉与活动物料",
+    summary: "围绕招生活动、教学成果展示与公众号日常传播，完成线上线下视觉物料设计。",
+    contribution: "负责活动海报、招生易拉宝、成绩喜报、直播预告、公众号封面及结业证书的视觉设计与版式编排。",
+  },
 };
 
 const groups = [
@@ -94,8 +117,13 @@ const contactSheet = contactPanel.querySelector('.contact-panel__sheet');
 const contactClose = contactPanel.querySelector('.contact-panel__close');
 let contactTrigger = null;
 let homeMotionCleanup = null;
-let designPreviewTimer = null;
-let workMediaCleanup = null;
+let currentRoute;
+let currentProject;
+let workPosition;
+let stopLoop;
+const pages = ['home', 'work', 'experience'];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 
 function positionContact(trigger) {
   if (!trigger || window.innerWidth <= 620) {
@@ -185,27 +213,18 @@ function contactMark(modifier = '') {
 }
 
 function updateSharedNav(route) {
-  const state = route === 'experience' ? 'experience' : route === 'work' || route === 'project' ? 'work' : 'home';
-  sharedNav.className = `shared-nav shared-nav--${state}`;
-  const third = sharedNavLinks[2];
-  if (route === 'work') {
-    third.textContent = 'Back';
-    third.href = '#experience';
-    third.dataset.sharedNav = 'back';
-  } else if (route === 'project') {
-    third.textContent = 'Back';
-    third.href = '#work';
-    third.dataset.sharedNav = 'back';
-  } else {
-    third.textContent = 'Work';
-    third.href = '#work';
-    third.dataset.sharedNav = 'work';
-  }
+  const active = route === 'project' ? 'work' : route;
+  sharedNav.className = 'shared-nav shared-nav--' + active;
+  sharedNav.inert = route === 'home';
   sharedNavLinks.forEach(link => {
-    const key = link.dataset.sharedNav;
-    link.classList.toggle('is-active', key === route);
-    link.classList.toggle('is-back', key === 'back');
+    const selected = link.dataset.sharedNav === active;
+    link.classList.toggle('is-active', selected);
+    if (selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   });
+  const back = sharedNav.querySelector('.back-link');
+  back.hidden = route !== 'project';
+  back.href = ['redland','wonder','vproject'].includes(currentProject) ? '#project/proposal' : '#work';
 }
 
 const wordmarkLayouts = {
@@ -262,8 +281,8 @@ function homeTemplate() {
         ${wordmarkSvg('mobile')}
       </div>
     </div>
-    <img class="home-portrait" src="./assets/profile-cutout.png" alt="邹琦的黑白肖像" />
 
+    <button class="scroll-cue" data-go="work" aria-label="向下浏览作品"></button>
     <div class="home-copy">
       <p class="home-name">邹琦</p>
       <p class="home-intro">湖南师范大学戏剧影视文学专业，2028 届本科生。<br />目前正在寻找实习机会。</p>
@@ -275,7 +294,7 @@ function homeTemplate() {
 function experienceTemplate() {
   return `<section class="page experience-page route-enter">
     ${contactMark('experience-mark')}
-    <div class="experience-grid">
+    <div class="about-scroll" tabindex="0" aria-label="个人经历，循环滚动"><div class="experience-grid">
       <aside class="experience-aside">
         <div><h2>AVAILABLE</h2><p>一周内到岗</p></div>
         <div><h2>LOCATION</h2><p>现居长沙，可接受异地工作</p></div>
@@ -288,7 +307,7 @@ function experienceTemplate() {
         <article class="experience-item"><div><h2>创家班文化有限公司</h2><p class="experience-role">新媒体运营</p><p class="experience-date">2024.07—2025.12</p></div><p class="experience-summary">负责抖音与小红书内容运营。<br>单篇 5500+ 浏览 / 300+ 赞 / 200+ 收藏</p></article>
       </div>
     </div>
-    <button class="scroll-cue" data-go="work" aria-label="查看作品"></button>
+    </div>
   </section>`;
 }
 
@@ -300,154 +319,139 @@ function workTemplate() {
         <button class="work-group__button" type="button" aria-controls="work-group-${i}" aria-expanded="true"><span>${group.index}</span><span>${group.label}</span></button>
         <div class="work-group__items" id="work-group-${i}"><div>${group.ids.map(id => `<button class="project-link" type="button" data-project="${id}"><span>${projects[id].title}</span><span class="project-link__arrow" aria-hidden="true">↗</span></button>`).join('')}</div></div>
       </section>`).join('')}</div>
-      <div class="work-preview-column"><div class="work-index" id="work-index" aria-label="作品索引"><div class="work-index__top"><span>SELECTED WORK</span><span>01—04 / 08</span></div><strong>Index<span class="work-index__dot">.</span></strong><div class="work-index__list">${groups.map(group => `<div><span>${group.index}</span><span>${group.label}</span><span>${String(group.ids.length).padStart(2,'0')}</span></div>`).join('')}</div><p>选择左侧项目，查看预览。</p></div><button class="work-preview" id="work-preview" type="button" hidden><span class="work-preview__media"></span></button><div class="work-preview__caption" id="preview-caption" hidden><span id="preview-name"></span><span>HOVER TO PREVIEW · CLICK TO OPEN ↗</span></div></div>
+      <div class="work-index-column"><div class="work-index" id="work-index" aria-label="作品索引"><div class="work-index__top"><span>SELECTED WORK</span><span>01—04 / 08</span></div><strong>Index<span class="work-index__dot">.</span></strong><div class="work-index__list">${groups.map(group => `<div><span>${group.index}</span><span>${group.label}</span><span>${String(group.ids.length).padStart(2,'0')}</span></div>`).join('')}</div></div></div>
     </div>
+    <button class="scroll-cue" data-go="experience" aria-label="向下浏览个人经历"></button>
   </section>`;
 }
 
-function previewMarkup(id) {
-  const p = projects[id];
-  if (id === 'proposal') return `<span class="preview-mosaic preview-mosaic--proposal"><img src="${projects.redland.preview}" alt="Red Land 2.0 提案视觉"><img src="${projects.wonder.preview}" alt="美好奇妙夜舞台视觉"><img src="${projects.vproject.preview}" alt="V-Project 传播创意"></span>`;
-  if (id === 'chuangjia') return `<span class="preview-mosaic preview-mosaic--account"><span class="preview-mosaic__title">账号内容变化</span><span><small>2025.06</small><img src="./assets/work/materials/chuangjia/之前.PNG" alt="2025 年 6 月的账号内容样本"></span><span><small>2025.12</small><img src="./assets/work/materials/chuangjia/之后.PNG" alt="2025 年 12 月的账号内容样本"></span></span>`;
-  if (id === 'design') return `<span class="preview-design"><img data-design-image src="./assets/work/materials/design/汇报演出宣传海报.png" alt="汇报演出宣传海报"><span>VISUAL DESIGN <i>01 / 03</i></span></span>`;
-  if (id === 'flova') return `<span class="preview-cover preview-cover--flova"><img src="./assets/work/flova.png" alt="Flova 项目视觉"><span class="preview-cover__text"><small>INTEGRATED CAMPAIGN / 2026</small><strong>Flova AI</strong><em>执行 · 内容协同 · 达人合作</em></span></span>`;
-  if (id === 'waic') return `<span class="preview-cover preview-cover--waic"><span class="preview-cover__meta">RESEARCH / 2026 <b>WAIC</b></span><strong>WAIC<span>调研报告</span></strong><span class="preview-cover__rule"></span><span class="preview-cover__foot">展会结构　/　传播观察　/　项目启示 <b>↗</b></span></span>`;
-  if (id === 'yimu') return `<span class="preview-cover preview-cover--yimu"><span class="preview-cover__meta">BRAND / SOCIAL PLANNING <b>01</b></span><strong>一手<span>一目科技</span></strong><span class="preview-cover__rule"></span><span class="preview-cover__foot">让视触觉技术进入可被理解的日常 <b>↗</b></span></span>`;
-  if (p.video) return `<video src="${p.video}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} 视频预览"></video>`;
-  return `<img src="${p.preview}" alt="${p.title} 项目预览">`;
-}
+function projectGallery(id) {
+  if (id !== 'proposal') return document.getElementById('gallery-' + id).innerHTML;
 
-function mediaFigure(source, caption, extraClass = '') {
-  const isVideo = source.startsWith('video:');
-  const visual = isVideo
-    ? `<div class="media-frame video-shell"><video src="${source.slice(6)}" autoplay muted loop playsinline preload="metadata"></video>${source.includes('shanxia') ? '<button class="sound-toggle" type="button">SOUND OFF</button>' : ''}</div>`
-    : `<button class="media-frame media-frame--zoom" type="button" data-zoom="${source}" aria-label="放大查看：${caption}"><img src="${source}" alt="${caption}" loading="lazy"></button>`;
-  return `<figure class="media-block ${extraClass}">${visual}<figcaption>${caption}</figcaption></figure>`;
-}
-
-function projectGallery(id, project) {
-  if (id === 'proposal') {
-    return `<div class="proposal-intro">三个项目分别从活动空间、晚会舞台和粉丝互动切入。选择项目查看完整提案视觉。</div><div class="proposal-grid">${['redland','wonder','vproject'].map(key => `<a class="proposal-card" href="#project/${key}"><img src="${projects[key].preview}" alt="${projects[key].title} 预览" loading="lazy"><span>${projects[key].title} <b>↗</b></span><small>${projects[key].role.replace(/\n/g, ' · ')}</small></a>`).join('')}</div>`;
-  }
-  if (id === 'flova') {
-    const root = './assets/work/evidence';
-    return `<div class="case-section"><p class="case-eyebrow">01 / SCHEDULE</p><h2>执行时间表</h2><p>按平台排列策划、达人确认、内容审核和发布节点，让不同人的工作落在同一条时间线上。</p><div class="evidence-snapshot evidence-snapshot--timeline">${mediaFigure(`${root}/flova-timeline.png`,'原执行表节选')}</div></div>
-      <div class="case-section"><p class="case-eyebrow">02 / CONTENT PLAN</p><h2>内容规划表</h2><p>把平台、内容方向、创作者类型和交付状态放进同一张表，便于核对每条内容由谁制作、何时发布。</p><div class="evidence-snapshot evidence-snapshot--plan">${mediaFigure(`${root}/flova-content-plan.png`,'原内容规划表节选 · 显示栏目与行列结构')}</div></div>
-      <div class="case-section"><p class="case-eyebrow">03 / CREATOR BRIEF</p><h2>创作者 Brief</h2><p>将项目背景、创作要求、产品信息与发布规范集中到一份文档，减少创作者反复询问和团队重复解释。</p><div class="brief-structure"><span>BRIEF STRUCTURE</span><ol><li>项目背景</li><li>创作需求</li><li>产品定位与信息点</li><li>发布平台与时间</li><li>内容注意事项</li></ol><small>依据原工作文档整理，页面遮住了顶部协作者信息。</small></div><div class="brief-overview"><img src="${root}/flova-brief-overview.png" alt="创作者 Brief 原文档的结构节选" loading="lazy"><span class="brief-overview__mask" aria-hidden="true"></span></div><p class="case-note">原文档结构节选 · 上方为整体。</p><div class="brief-focus" role="img" aria-label="原 Brief 中创作需求栏目的局部放大"></div><p class="case-note">创作需求栏目 · 原文档局部放大。</p></div>`;
-  }
-  if (id === 'waic') {
-    const root = './assets/work/evidence';
-    return `<div class="case-section"><p class="case-eyebrow">01 / REPORT INDEX</p><h2>报告目录</h2><p>飞书原文档从展会概况进入传播观察，最后收束为趋势与后续项目启示。这里按原目录转排，便于快速浏览。</p><div class="waic-toc"><div><b>01</b><span>展会基础概况</span><small>基础信息 / 票务 / 八年变迁 / 四馆分工 / 产业生态</small></div><div><b>02</b><span>读懂 WAIC</span><small>政策方向 / 产业阶段 / 大会角色</small></div><div><b>03</b><span>传播观察</span><small>官方动作 / 大众化转译方式</small></div><div><b>04</b><span>传播趋势</span><small>技术如何被看见、理解与分享</small></div><div><b>05</b><span>对后续项目的启示</span><small>从传播目标到可执行的内容设计</small></div></div><details class="source-disclosure"><summary>查看飞书原目录截图 <span aria-hidden="true">↗</span></summary><div class="waic-source-index">${mediaFigure(`${root}/waic-feishu-index-1.png`,'飞书文档原目录 · 前半部分')}${mediaFigure(`${root}/waic-feishu-index-2.png`,'飞书文档原目录 · 后半部分')}</div></details></div>
-      <div class="case-section"><p class="case-eyebrow">02 / OBSERVATIONS</p><h2>传播观察</h2><p>以平台页面和现场内容为样本，比较官方阵地的内容分工，以及外围创作者如何把技术转译成普通人愿意观看的故事。</p><div class="waic-observation"><span>01 / 官方阵地</span><strong>从行业内宣走向跨平台传播</strong><p>抖音扩大曝光，小红书承接逛展决策与体验分享，B 站沉淀专业内容。</p>${mediaFigure(`${root}/waic-feishu-platforms.png`,'飞书报告节选 · 三平台专题阵地与分析')}</div><div class="waic-observation"><span>02 / 大众化转译</span><strong>萌物比参数更容易成为入口</strong><p>可爱的外形、反差体验和可拍摄的互动，让技术内容更容易进入大众话题。</p>${mediaFigure(`${root}/waic-feishu-robots.png`,'飞书报告节选 · 机器人与大众内容样本')}</div><div class="waic-observation"><span>03 / 身份叙事</span><strong>从“看展”转向“我能参与什么”</strong><p>求职、创业和参会成长故事，为普通观众提供参与展会的具体理由。</p>${mediaFigure(`${root}/waic-feishu-identity.png`,'飞书报告节选 · 参会者身份故事与归纳')}</div></div>
-      <div class="case-section"><p class="case-eyebrow">03 / TAKEAWAYS</p><h2>传播趋势与项目启示</h2><p>报告最后把观察落到传播设计：明确目标，找到内容入口，再让兴趣转化为理解、信任和行动。</p><div class="waic-takeaways"><div><b>01</b><span>让人看见</span><small>用可感知的动作、角色或真实人物进入大众视野。</small></div><div><b>02</b><span>让人看懂</span><small>从使用场景与问题出发，降低技术理解门槛。</small></div><div><b>03</b><span>让人行动</span><small>让互动有值得分享的结果，并与品牌和产品关联。</small></div></div>${mediaFigure(`${root}/waic-feishu-conclusion.png`,'飞书报告节选 · 传播趋势与后续项目启示')}</div>`;
-  }
-  if (id === 'yimu') {
-    const episodes = [
-      ['公司缺人手，所以招了我', '面试时，老板关掉外部视觉。一手靠指腹里的触觉图像通过了测试。'],
-      ['我的工程师爸爸', '工程师爸爸翻开一手的成长记录，里面全是结构图、测试结果和产线数据。'],
-      ['老员工想跑路？被实习手识破', '大扫除时，一手察觉奖杯正在悄悄滑动，赶在它掉下去之前扶稳了它。'],
-      ['摸出十三幺，重生之我是雀王', '公司团建，一手靠牌面上细微的凹凸和纹理，从一堆麻将里摸出了十三幺。'],
-      ['握紧是执念，松弛才是分寸', '软的捏变形，滑的又抓不住。一手开始练习给不同的物品用不同的力。'],
-      ['过往所有阅历，撑不起下一次相逢', '工程师爸爸不断换上陌生材料。一手得重新摸一遍，判断软硬、粗糙度和弹性。'],
-      ['纵世事冷暖更迭，本心不曾偏移半分', '轮岗到低温环境，一手要在温度变化后，依然像常温下一样准确地判断和抓取。'],
-      ['我给老板量体温，他红温了', '老板递来一支细小易碎的透明体温计。一手靠指腹感知压力，调整握姿，稳稳递回去。'],
-      ['转正附加题，我跟这堆拼豆拼了！', '转正考核加了一场拼豆大赛。一手要把毫米大小的塑料颗粒一颗颗拼成作品。'],
-      ['转正前一周，我找出一个内鬼', '一批样件看起来一模一样。一手逐个按压，靠受力和形变的差异找出装配异常的那一个。'],
-      ['实习最后一天，收到一封只有手能读的信', '一手沿着纸上的微小凸点和纹理一路摸过去，读出了自己的转正通知。']
-    ];
-    const stages = {0: '第一个月 · 入职', 4: '第二个月 · 成长', 7: '第三个月 · 转正'};
-    const outline = episodes.map(([title, synopsis], i) => `
-      ${stages[i] ? `<h3>${stages[i]}</h3>` : ''}
-      <article><span>EP ${String(i+1).padStart(2,'0')}</span>
-        <div><h4>${title}</h4><p>${synopsis}</p></div>
-      </article>`).join('');
-    return `<div class="case-section"><p class="case-eyebrow">01 / CONTENT FRAMEWORK</p><h2>一目科技社媒策划</h2><p>原策划文档从角色设定、栏目规划延伸到分集内容和平台运营。下方保留真实目录结构。</p>${mediaFigure('./assets/work/evidence/yimu-outline.png','一目科技社媒策划目录 · 原文档节选')}</div><div class="case-section"><p class="case-eyebrow">02 / STRATEGY</p><h2>官号内容策略</h2><p>视触觉传感器不容易直接被看见。方案用技术演示建立可信度，再让“一手”的工作日常把抽象能力带入具体情境。</p><div class="yimu-strategy"><div><span>TECH / 给行业看</span><strong>技术演示</strong><p>实验、原始数据与真实任务，说明触觉能力如何工作。</p></div><div><span>STORY / 给大众看</span><strong>一手的日常</strong><p>让机器人实习生在职场情境里遇到需要触觉解决的问题。</p></div><div class="yimu-strategy__result"><span>ONE ACCOUNT / 两条内容线</span><strong>一目科技官号</strong><p>专业内容支撑信任；角色剧情降低理解门槛。两者共用同一个世界观。</p></div></div></div>
-      <section class="case-section yimu-episodes">
-        <p class="case-eyebrow">03 / EPISODE OUTLINE</p>
-        <h2>《一手的触觉迭代日志》</h2>
-        <p>一只刚离开实验室的机器手，入职一目科技。它有 90 天时间争取转正。</p>
-        <div class="episode-list">${outline}</div>
-      </section>
-      <section class="case-section yimu-feedback">
-        <h2>被客户认可</h2>
-        <img src="./assets/work/evidence/yimu-feedback.png" loading="lazy" width="920" height="267" alt="项目群反馈，客户选中了一手 IP 规划。">
-      </section>`;
-  }
-  if (id === 'chuangjia') {
-    const root = './assets/work/materials/chuangjia';
-    const posts = ['IMG_3272.jpg','IMG_3273.jpg','IMG_3271.jpg','IMG_3274.jpg','IMG_3275.PNG','IMG_3277.jpg','IMG_3276.jpg'];
-    const eye = '<svg aria-hidden="true" viewBox="0 0 24 16" width="16" height="12" fill="currentColor"><path fill-rule="evenodd" d="M0 8Q12 -8 24 8Q12 24 0 8M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0"/></svg>';
-    const readings = [['之前','2025.06','28 / 49'],['之后','2025.12','198 / 385']];
-    const profiles = [3288,3285];
-    return `<section class="case-section">
-        <p class="case-eyebrow">01 / ACCOUNT CHANGE</p>
-        <h2>账号内容变化</h2><p>接手账号后，数据有显著提升。</p>
-        <div class="comparison-grid">${readings.map(([file, date, count]) => `
-          <div>${mediaFigure(`${root}/${file}.PNG`, date, 'comparison-item')}
-            <p class="comparison-metric">阅读量 ${eye} ${count}</p>
-          </div>`).join('')}
-        </div>
-      </section>
-      <section class="case-section">
-        <p class="case-eyebrow">02 / POSTS</p><h2>代表性笔记</h2>
-        <div class="material-grid material-grid--posts">${posts.map((name,i)=>mediaFigure(`${root}/posts/${name}`,`创家班笔记 ${String(i+1).padStart(2,'0')}`)).join('')}</div>
-      </section>
-      <section class="case-section">
-        <p class="case-eyebrow">03 / PROFILE</p><h2>统一账号主页风格</h2>
-        <div class="comparison-grid profile-pair">${profiles.map((n,i)=>mediaFigure(`${root}/visual/IMG_${n}.PNG`, i ? '统一后' : '统一前')).join('')}</div>
-      </section>`;
-  }
-  if (id === 'design') {
-    const root = './assets/work/materials/design';
-    const sets = [
-      ['活动宣传', [['汇报演出宣传海报.png','汇报演出海报'], ['招生会场易拉宝设计.png','招生会场易拉宝']]],
-      ['结业证书', [['奖状设计（正面）.png','正面'], ['奖状设计（背面）.png','背面']]],
-      ['公众号封面', ['留名','年华正好','站在光里说话','裂变之间'].map((title,i)=>[`公众号封面${i+1}.png`,title])],
-      ['成绩喜报', [1,2,3,4].map(i=>[`成绩喜报${i}.${i===2?'jpg':'png'}`,`成绩喜报 0${i}`])],
-      ['视频号直播海报', [1,2,3].map(i=>[`视频号直播宣传海报${i}.png`,`直播海报 0${i}`])]
-    ];
-    return `<div class="case-section design-gallery">
-      <p class="case-eyebrow">SELECTED DESIGN</p><h2>视觉设计作品</h2>
-      ${sets.map(([title,files])=>`<section class="design-set">
-        <h3>${title}</h3>
-        <div class="material-grid material-grid--design${files.length===3?' design-trio':''}">
-          ${files.map(([file,caption])=>mediaFigure(`${root}/${file}`,caption)).join('')}
-        </div>
-      </section>`).join('')}
-    </div>`;
-  }
-  return project.media.map(m => mediaFigure(m[0], m[1])).join('');
+  const cards = ['redland', 'wonder', 'vproject'].map(key => {
+    const project = projects[key];
+    return '<a class="proposal-card" href="#project/' + key + '">' +
+      '<img src="' + project.preview + '" alt="' + project.title + ' 预览" loading="lazy">' +
+      '<h3><span>' + project.heading + ' <b>↗</b></span></h3>' +
+      '<small>' + project.role.replace(/\n/g, ' · ') + '</small></a>';
+  });
+  return '<div class="proposal-grid">' + cards.join('') + '</div>';
 }
 
 function projectTemplate(id) {
-  const p = projects[id] || projects.redland;
+  if (!Object.hasOwn(projects, id)) id = 'proposal';
+  const p = projects[id];
   return `<article class="page project-page route-enter">
     <aside class="project-copy"><h1 class="project-title">${p.title}</h1><div class="project-info">
-      <section><h2>Role</h2><p>${p.role.replace(/\n/g,'<br>')}</p></section>
-      <section><h2>Summary</h2><p>${p.summary}</p></section>
+      <section><h2>Role</h2><p>${p.contribution || p.role.replace(/\n/g,'<br>')}</p></section>
+      <section><h2>${p.summaryLabel || 'Summary'}</h2><p>${p.summary}</p></section>
+      ${p.outcome ? '<section><h2>项目成果</h2><p>' + p.outcome + '</p></section>' : ''}
       <section><h2>Year</h2><p>${p.year}</p></section>
     </div></aside>
-    <div class="project-gallery">${projectGallery(id, p)}</div><dialog class="image-dialog" aria-label="作品大图"><button class="image-dialog__close" type="button" aria-label="关闭大图">×</button><img alt=""><p></p></dialog>
+    <div class="project-gallery">${p.heading === p.title ? '' : '<h2 class="case-heading">' + p.heading + '</h2>'}
+      ${projectGallery(id)}</div><dialog class="image-dialog" aria-label="作品大图"><button class="image-dialog__close" type="button" aria-label="关闭大图">×</button><img alt=""><p></p></dialog>
   </article>`;
 }
 
+const backLink = document.createElement('a');
+backLink.className = 'back-link';
+backLink.textContent = 'Back';
+sharedNav.append(backLink);
+
+function loopExperience() {
+  const viewport = app.querySelector('.about-scroll');
+  const panel = viewport.firstElementChild;
+  const copies = Array.from({ length: 2 }, () => {
+    const copy = panel.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    return copy;
+  });
+  viewport.prepend(copies[0]);
+  viewport.append(copies[1]);
+  const reset = () => {
+    const period = panel.offsetHeight;
+    if (!period) return;
+    if (viewport.scrollTop < period / 2) viewport.scrollTop += period;
+    else if (viewport.scrollTop >= period * 1.5) viewport.scrollTop -= period;
+  };
+  const observer = new ResizeObserver(() => { viewport.scrollTop = panel.offsetHeight; });
+  observer.observe(panel);
+  viewport.addEventListener('scroll', reset);
+  viewport.scrollTop = panel.offsetHeight;
+  return () => observer.disconnect();
+}
+
+function selectProject(button) {
+  const menu = app.querySelector('.work-menu');
+  const selected = button?.dataset.project;
+  const index = groups.flatMap(group => group.ids).indexOf(selected);
+  const number = index < 0 ? '08' : String(index + 1).padStart(2, '0');
+  menu.classList.toggle('has-selection', Boolean(button));
+  menu.querySelectorAll('.project-link').forEach(link => link.classList.toggle('is-active', link === button));
+  app.querySelectorAll('.work-index__list > div').forEach((line, i) => {
+    line.classList.toggle('is-current', groups[i].ids.includes(selected));
+  });
+  portfolioMotion.roll(app.querySelector('.work-head__count'), 0, number);
+}
+
 function render() {
-  const hash = location.hash.replace(/^#/, '') || 'home';
-  const [route, id] = hash.split('/');
-  if (homeMotionCleanup) {
-    homeMotionCleanup();
-    homeMotionCleanup = null;
+  const hash = location.hash.slice(1) || 'home';
+  let [route, id] = hash.split('/');
+  if (route === 'about') route = 'experience';
+  if (route === 'projects') route = 'work';
+  if (id === 'posts') id = 'chuangjia';
+  if (route !== 'project' && !pages.includes(route)) route = 'home';
+  const previous = currentRoute;
+  const leaving = app.firstElementChild;
+  document.querySelector('.outgoing-page')?.remove();
+  if (leaving && !reducedMotion.matches && pages.includes(previous) && pages.includes(route) && !scrollY) {
+    const outgoing = leaving;
+    outgoing.classList.remove("page-turn", "route-enter");
+    outgoing.classList.add("outgoing-page");
+    outgoing.removeAttribute("id");
+    outgoing.querySelectorAll("[id]:not(svg *)").forEach(el => el.removeAttribute("id"));
+    outgoing.inert = true;
+    outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8';
+    const travel = pages.indexOf(route) > pages.indexOf(previous) ? -1 : 1;
+    const scroller = outgoing.querySelector('.about-scroll');
+    const scrollOffset = leaving.querySelector('.about-scroll')?.scrollTop;
+    document.body.append(outgoing);
+    if (scroller) scroller.scrollTop = scrollOffset;
+    const exit = outgoing.animate([
+      {opacity: 1, transform: 'translateY(0)', clipPath: 'inset(0)'},
+      {opacity: 0, transform: 'translateY(' + travel * 12 + 'vh)', clipPath: 'inset(16% 0)'}
+    ], {duration: 360, easing: 'cubic-bezier(.44,.08,.38,1)'});
+    exit.onfinish = () => outgoing.remove();
   }
-  clearInterval(designPreviewTimer);
-  designPreviewTimer = null;
-  if (workMediaCleanup) { workMediaCleanup(); workMediaCleanup = null; }
+  portfolioMotion.cancelTitle();
+  const opening = previous === 'work' && route === 'project';
+  const returning = previous === 'project' && route === 'work' && workPosition;
+  const link = opening && app.querySelector('.project-link[data-project="' + CSS.escape(id) + '"]');
+  const source = opening ? link?.firstElementChild : returning ? app.querySelector('.project-title') : null;
+  const from = portfolioMotion.measureTitle(source);
+  if (opening && link) workPosition = { id, scroll: scrollY };
+  if (route !== 'project' && !returning) workPosition = null;
+  if (contactPanel.classList.contains('is-open')) closeContact();
+  homeMotionCleanup?.();
+  homeMotionCleanup = null;
+  stopLoop?.();
+  stopLoop = null;
+  currentRoute = route;
+  currentProject = id;
+  const direction = pages.indexOf(route) < pages.indexOf(previous) ? -1 : 1;
   portfolioMotion.navigate(sharedNav, () => updateSharedNav(route));
   if (route === 'home') app.innerHTML = homeTemplate();
   else if (route === 'experience') app.innerHTML = experienceTemplate();
   else if (route === 'work') app.innerHTML = workTemplate();
-  else if (route === 'project') app.innerHTML = projectTemplate(id);
-  else app.innerHTML = homeTemplate();
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  else app.innerHTML = projectTemplate(id);
+  const page = app.firstElementChild;
+  if (previous && route !== 'project' && previous !== 'project') {
+    page.classList.add('page-turn');
+    page.style.setProperty('--direction', direction);
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
   bindPageInteractions();
   const home = app.querySelector('#home-page');
   if (home) {
@@ -458,30 +462,19 @@ function render() {
       stopLetters?.();
     };
   }
-  portfolioMotion.arrive(app);
-  app.focus({ preventScroll: true });
-}
-
-function setPreview(id) {
-  const p = projects[id];
-  const preview = document.querySelector('#work-preview');
-  const name = document.querySelector('#preview-name');
-  if (!preview || !p) return;
-  if (preview.dataset.project !== id) {
-    clearInterval(designPreviewTimer);
-    designPreviewTimer = null;
-    const index = groups.flatMap(group => group.ids).indexOf(id) + 1;
-    portfolioMotion.roll(document.querySelector('.work-head__count'), 0, String(index).padStart(2,'0'));
-    preview.dataset.project = id;
-    preview.setAttribute('aria-label', `打开${p.title}详情`);
-    preview.querySelector('.work-preview__media').innerHTML = previewMarkup(id);
-    portfolioMotion.preview(preview);
+  if (route === 'experience' && !reducedMotion.matches) stopLoop = loopExperience();
+  if (returning) {
+    const button = app.querySelector('[data-project="' + workPosition.id + '"]');
+    window.scrollTo({top: workPosition.scroll, behavior: 'instant'});
+    button.focus({preventScroll: true, focusVisible: false});
+    selectProject(button);
+    portfolioMotion.moveTitle(from, button.firstElementChild, true);
+    workPosition = null;
+  } else {
+    portfolioMotion.arrive(app, Boolean(from));
+    if (from) portfolioMotion.moveTitle(from, app.querySelector('.project-title'), false);
+    app.focus({ preventScroll: true });
   }
-  preview.hidden = false;
-  document.querySelector('#work-index').hidden = true;
-  document.querySelector('#preview-caption').hidden = false;
-  name.textContent = p.title;
-  document.querySelectorAll('.project-link').forEach(el => el.classList.toggle('is-active', el.dataset.project === id));
 }
 
 function setupHomeWordmarkInteraction() {
@@ -572,58 +565,29 @@ function setupHomeWordmarkInteraction() {
 function bindPageInteractions() {
   document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => { location.hash = button.dataset.go; }));
   const workGroups = [...document.querySelectorAll('.work-group')];
-  const mobileWork = window.matchMedia('(max-width: 620px)');
-  const syncWorkGroups = () => workGroups.forEach(group => {
-    const open = !mobileWork.matches || group.classList.contains('is-open');
-    group.querySelector('.work-group__button').setAttribute('aria-expanded', String(open));
-    group.querySelector('.work-group__items').inert = !open;
-  });
-  syncWorkGroups();
-  if (workGroups.length) mobileWork.addEventListener('change', syncWorkGroups);
-  if (workGroups.length) workMediaCleanup = () => mobileWork.removeEventListener('change', syncWorkGroups);
   workGroups.forEach(group => {
     const button = group.querySelector('.work-group__button');
     button.addEventListener('click', () => {
-      if (!mobileWork.matches) {
-        group.querySelector('.project-link')?.focus();
-        return;
-      }
-      const opening = !group.classList.contains('is-open');
-      workGroups.forEach(el => el.classList.remove('is-open'));
-      if (opening) group.classList.add('is-open');
-      syncWorkGroups();
+      group.querySelector('.project-link')?.focus();
     });
     button.addEventListener('pointerenter', () => group.classList.add('is-hovered'));
     group.addEventListener('pointerleave', () => group.classList.remove('is-hovered'));
   });
-  document.querySelectorAll('.project-link').forEach(button => {
-    button.addEventListener('mouseenter', () => setPreview(button.dataset.project));
-    button.addEventListener('focus', () => setPreview(button.dataset.project));
-    button.addEventListener('click', () => { location.hash = `project/${button.dataset.project}`; });
-  });
-  document.querySelector('#work-preview')?.addEventListener('click', event => {
-    const id = event.currentTarget.dataset.project;
-    if (id) location.hash = `project/${id}`;
-  });
-  const workPreview = document.querySelector('#work-preview');
-  workPreview?.addEventListener('pointerenter', () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || workPreview.dataset.project !== 'design' || designPreviewTimer) return;
-    const slides = [
-      ['./assets/work/materials/design/汇报演出宣传海报.png', '汇报演出宣传海报'],
-      ['./assets/work/materials/design/公众号封面1.png', '公众号封面'],
-      ['./assets/work/materials/design/成绩喜报1.png', '成绩喜报']
-    ];
-    let index = 0;
-    designPreviewTimer = setInterval(() => {
-      if (workPreview.dataset.project !== 'design') return;
-      index = (index + 1) % slides.length;
-      const img = workPreview.querySelector('[data-design-image]');
-      const count = workPreview.querySelector('.preview-design i');
-      if (img) { img.src = slides[index][0]; img.alt = slides[index][1]; portfolioMotion.preview(workPreview); }
-      if (count) count.textContent = `${String(index + 1).padStart(2,'0')} / 03`;
-    }, 1600);
-  });
-  workPreview?.addEventListener('pointerleave', () => { clearInterval(designPreviewTimer); designPreviewTimer = null; });
+  const menu = app.querySelector('.work-menu');
+  if (menu) {
+    menu.addEventListener('pointerleave', () => selectProject(null));
+    menu.addEventListener('focusout', event => {
+      if (!menu.contains(event.relatedTarget)) selectProject(null);
+    });
+    menu.querySelectorAll('.project-link').forEach(button => {
+      button.addEventListener('pointerenter', () => selectProject(button));
+      button.addEventListener('pointerleave', () => {
+        if (!button.matches(':focus-visible')) selectProject(null);
+      });
+      button.addEventListener('focus', () => selectProject(button));
+      button.addEventListener('click', () => { location.hash = 'project/' + button.dataset.project; });
+    });
+  }
   document.querySelectorAll('.sound-toggle').forEach(button => button.addEventListener('click', () => {
     const video = button.parentElement.querySelector('video');
     video.muted = !video.muted;
@@ -643,6 +607,58 @@ function bindPageInteractions() {
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   }
 }
+
+function turnPage(delta) {
+  if (document.querySelector('dialog[open], .contact-panel.is-open')) return false;
+  const index = pages.indexOf(currentRoute);
+  if (index < 0 || !pages[index + delta]) return false;
+  if (delta < 0 && scrollY > 1) return false;
+  if (delta > 0 && scrollY + innerHeight < document.documentElement.scrollHeight - 2) return false;
+  location.hash = pages[index + delta];
+  return true;
+}
+
+let wheelTotal = 0;
+let lastWheel = 0;
+let lastTurn = -1000;
+window.addEventListener('wheel', event => {
+  if (currentRoute === 'project' || document.querySelector('dialog[open], .contact-panel.is-open')) return;
+  if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const now = performance.now();
+  const gap = now - lastWheel;
+  lastWheel = now;
+  if (now - lastTurn < 460 || (now - lastTurn < 900 && gap < 100)) {
+    if (event.cancelable) event.preventDefault();
+    return;
+  }
+  if (gap > 150 || Math.sign(wheelTotal) !== Math.sign(event.deltaY)) wheelTotal = 0;
+  wheelTotal += event.deltaY * (event.deltaMode ? 18 : 1);
+  if (Math.abs(wheelTotal) < 36) return;
+  if (turnPage(Math.sign(wheelTotal))) {
+    lastTurn = now;
+    if (event.cancelable) event.preventDefault();
+  }
+  wheelTotal = 0;
+}, {passive: false});
+
+let touch;
+window.addEventListener('touchstart', event => {
+  touch = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive: true});
+window.addEventListener('touchend', event => {
+  if (!touch || event.touches.length) return;
+  const end = event.changedTouches[0];
+  const dy = touch.clientY - end.clientY;
+  if (Math.abs(dy) > 52 && Math.abs(dy) > Math.abs(touch.clientX - end.clientX)) {
+    turnPage(Math.sign(dy));
+  }
+  touch = null;
+}, {passive: true});
+window.addEventListener('keydown', event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+  const delta = {ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1}[event.key];
+  if (delta && turnPage(delta)) event.preventDefault();
+});
 
 window.addEventListener('hashchange', render);
 render();

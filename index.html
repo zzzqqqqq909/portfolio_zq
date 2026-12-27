@@ -22,9 +22,9 @@
 
     <div id="site" class="site">
       <nav class="shared-nav shared-nav--home" id="shared-nav" aria-label="主要导航">
-        <a href="#home" data-shared-nav="home">Home</a>
-        <a href="#experience" data-shared-nav="experience">Experience</a>
-        <a href="#work" data-shared-nav="work">Work</a>
+        <a href="#home" data-shared-nav="home">Intro</a>
+        <a href="#work" data-shared-nav="work">Projects</a>
+        <a href="#experience" data-shared-nav="experience">About</a>
       </nav>
 
       <main id="app" tabindex="-1"></main>
@@ -37,13 +37,210 @@
           <h2 id="contact-title">期待和你聊聊。</h2>
           <p>如果你对我的经历或作品感兴趣，欢迎通过以下方式联系。</p>
           <div class="contact-panel__links">
-            <span>EMAIL · 待补充</span>
-            <a href="./assets/邹琦简历.pdf" download>DOWNLOAD CV ↗</a>
+            <a href="tel:18573897777">18573897777</a>
+            <a href="mailto:zouqi050805@gmail.com">zouqi050805@gmail.com</a>
+            <a href="mailto:3193816376@qq.com">3193816376@qq.com</a>
+            <a href="./assets/%E9%82%B9%E7%90%A6%E7%AE%80%E5%8E%86.pdf" download>下载简历 ↓</a>
           </div>
-          <p class="contact-panel__note">邮箱暂为占位信息，发布前可替换为你的真实联系方式。</p>
         </div>
       </aside>
     </div>
+
+    <template id="gallery-redland">
+      <div class="gallery panorama" style="--cols:2">
+      <button type="button" aria-label="放大查看：四大展区游园长卷" class="media-frame media-frame--zoom" data-zoom="./assets/edition/redland-map.webp"><img src="./assets/edition/redland-map.webp" alt="四大展区游园长卷" width="1800" height="600" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：跨 IP 巡游" class="media-frame media-frame--zoom" data-zoom="./assets/edition/redland-08.webp"><img src="./assets/edition/redland-08.webp" alt="跨 IP 巡游" width="1672" height="941" loading="lazy" decoding="async"></button>
+      </div>
+      <div class="gallery extras" style="--cols:4">
+      <button type="button" aria-label="放大查看：一周年庆生会" class="media-frame media-frame--zoom" data-zoom="./assets/edition/redland-entry.webp"><img src="./assets/edition/redland-entry.webp" alt="一周年庆生会" width="1400" height="1050" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：上海全城寻宝计划" class="media-frame media-frame--zoom" data-zoom="./assets/edition/redland-07.webp"><img src="./assets/edition/redland-07.webp" alt="上海全城寻宝计划" width="1536" height="1024" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：心愿突击直播" class="media-frame media-frame--zoom" data-zoom="./assets/edition/redland-call.webp"><img src="./assets/edition/redland-call.webp" alt="心愿突击直播" width="1400" height="1866" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：薯友试炼场" class="media-frame media-frame--zoom" data-zoom="./assets/edition/redland-09.webp"><img src="./assets/edition/redland-09.webp" alt="薯友试炼场" width="1672" height="941" loading="lazy" decoding="async"></button>
+      </div>
+    </template>
+
+    <template id="gallery-wonder">
+      <div class="gallery stage" style="--cols:3">
+      <button type="button" aria-label="放大查看：王力宏独唱" class="media-frame media-frame--zoom" data-zoom="./assets/edition/wonder-08.webp"><img src="./assets/edition/wonder-08.webp" alt="王力宏独唱" width="1536" height="1024" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：人机合奏" class="media-frame media-frame--zoom" data-zoom="./assets/edition/wonder-stage.webp"><img src="./assets/edition/wonder-stage.webp" alt="人机合奏" width="1500" height="1000" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：豆包 AI 音乐点评区" class="media-frame media-frame--zoom" data-zoom="./assets/edition/wonder-06.webp"><img src="./assets/edition/wonder-06.webp" alt="豆包 AI 音乐点评区" width="1536" height="1024" loading="lazy" decoding="async"></button>
+      </div>
+    </template>
+
+    <template id="gallery-vproject">
+      <div class="gallery fans" style="--cols:4">
+      <button type="button" aria-label="放大查看：街头采访" class="media-frame media-frame--zoom" data-zoom="./assets/edition/vproject-07.webp"><img src="./assets/edition/vproject-07.webp" alt="街头采访" width="1529" height="1028" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：成员直播" class="media-frame media-frame--zoom" data-zoom="./assets/edition/vproject-06.webp"><img src="./assets/edition/vproject-06.webp" alt="成员直播" width="1448" height="1086" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：逆应援饮品券" class="media-frame media-frame--zoom" data-zoom="./assets/edition/vproject-10.webp"><img src="./assets/edition/vproject-10.webp" alt="逆应援饮品券" width="1122" height="1402" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：视频来电" class="media-frame media-frame--zoom" data-zoom="./assets/edition/vproject-01.webp"><img src="./assets/edition/vproject-01.webp" alt="视频来电" width="941" height="1672" loading="lazy" decoding="async"></button>
+      </div>
+    </template>
+
+    <template id="gallery-horse">
+      <div class="film"><div class="media-frame video-shell"><video playsinline muted loop preload="metadata" poster="./assets/edition/broadcast.webp" src="./assets/work/videos/horse-preview.mp4" aria-label="长沙交通广播马年贺岁短片" autoplay=""></video></div><div class="gallery " style="--cols:1">
+      <button type="button" aria-label="放大查看：长沙交通广播发布画面" class="media-frame media-frame--zoom" data-zoom="./assets/edition/broadcast.webp"><img src="./assets/edition/broadcast.webp" alt="长沙交通广播发布画面" width="900" height="1949" loading="lazy" decoding="async"></button>
+      </div>
+      </div>
+      <p class="note"><b>竖屏分镜</b><span>围绕人物许愿、场景变化和表情反应安排剪辑点。先以静帧锁定驾驶室内的人物位置和视线方向，再分镜生成动态画面，保持相邻镜头的动作连贯。</span></p>
+    </template>
+
+    <template id="gallery-shanxia">
+      <div class="media-frame video-shell"><video playsinline muted loop preload="metadata" poster="./assets/edition/shanxia-scene.webp" src="./assets/work/videos/shanxia-preview.mp4" aria-label="山下有松 Songmont 包袋广告短片" autoplay=""></video><button class="sound-toggle" type="button">SOUND OFF</button></div>
+      <div class="gallery pair" style="--cols:2">
+      <button type="button" aria-label="放大查看：人物行进与包袋" class="media-frame media-frame--zoom" data-zoom="./assets/edition/shanxia-scene.webp"><img src="./assets/edition/shanxia-scene.webp" alt="人物行进与包袋" width="1920" height="1080" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：竹林产品特写" class="media-frame media-frame--zoom" data-zoom="./assets/edition/shanxia-product.webp"><img src="./assets/edition/shanxia-product.webp" alt="竹林产品特写" width="1920" height="1080" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>产品露出</b><span>以人物行进带出前景包袋，再切入竹林产品特写。通过关键帧与画面裁切调整包袋在两组镜头中的位置和占比，延续观众的视觉焦点。</span></p>
+    </template>
+
+    <template id="gallery-flova">
+      <div class="gallery " style="--cols:1">
+      <button type="button" aria-label="放大查看：原执行表节选" class="media-frame media-frame--zoom" data-zoom="./assets/edition/flova-timeline.webp"><img src="./assets/edition/flova-timeline.webp" alt="原执行表节选" width="1390" height="420" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>执行排期</b><span>跟进抖音、小红书、微博及公众号的脚本确认、达人筛选及锁档进度。</span></p>
+      <div class="gallery plan" style="--cols:1">
+      <button type="button" aria-label="放大查看：公众号内容规划" class="media-frame media-frame--zoom" data-zoom="./assets/edition/flova-content-plan.webp"><img src="./assets/edition/flova-content-plan.webp" alt="公众号内容规划" width="1150" height="1150" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>内容规划</b><span>协助梳理三类公众号的差异化选题。AI 类账号侧重同类工具横评，科技类账号拆解视频创作流程，短剧类账号聚焦连续剧集的制作效率与交付稳定性。</span></p>
+      <div class="gallery " style="--cols:1">
+      <button type="button" aria-label="放大查看：创作者 Brief 项目背景" class="media-frame media-frame--zoom" data-zoom="./assets/edition/flova-brief.webp"><img src="./assets/edition/flova-brief.webp" alt="创作者 Brief 项目背景" width="1250" height="372" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>达人对接</b><span>协助整理创作者 Brief，明确产品卖点与发布规范，跟进脚本审核及修改。</span></p>
+      <div class="gallery " style="--cols:1">
+      <button type="button" aria-label="放大查看：话题文案与发布规划" class="media-frame media-frame--zoom" data-zoom="./assets/edition/flova-publishing.webp"><img src="./assets/edition/flova-publishing.webp" alt="话题文案与发布规划" width="1400" height="315" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>KOC 与 NPC 内容</b><span>撰写社交平台传播文案，以创始人郭列早期产品「脸萌」唤起用户记忆，借融资话题引出 Flova 的脚本拆解与分镜生成功能。</span></p>
+    </template>
+
+    <template id="gallery-waic">
+      <details class="source-disclosure"><summary>查看飞书原目录截图 <span aria-hidden="true">↗</span></summary><div class="gallery" style="--cols:2"><button class="media-frame media-frame--zoom" type="button" aria-label="放大查看：调研目录 1" data-zoom="./assets/edition/waic-feishu-index-1.webp"><img src="./assets/edition/waic-feishu-index-1.webp" alt="调研目录 1" loading="lazy"></button><button class="media-frame media-frame--zoom" type="button" aria-label="放大查看：调研目录 2" data-zoom="./assets/edition/waic-feishu-index-2.webp"><img src="./assets/edition/waic-feishu-index-2.webp" alt="调研目录 2" loading="lazy"></button></div></details>
+      <h3>平台分工与内容策略</h3>
+      <div class="gallery " style="--cols:1">
+      <button type="button" aria-label="放大查看：抖音、小红书和 B 站传播分工" class="media-frame media-frame--zoom" data-zoom="./assets/edition/waic-feishu-platforms.webp"><img src="./assets/edition/waic-feishu-platforms.webp" alt="抖音、小红书和 B 站传播分工" width="1918" height="1624" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>官方传播</b><span>抖音以直播及现场高光扩大曝光，小红书以逛展攻略和体验分享影响到场决策，B 站通过技术解读沉淀专业内容。三大平台协同延长展会传播周期。</span></p>
+      <h3>大众传播的选题切口</h3>
+      <div class="gallery reports" style="--cols:2">
+      <button type="button" aria-label="放大查看：机器人互动内容" class="media-frame media-frame--zoom" data-zoom="./assets/edition/waic-feishu-robots.webp"><img src="./assets/edition/waic-feishu-robots.webp" alt="机器人互动内容" width="1918" height="1754" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：参会者身份叙事" class="media-frame media-frame--zoom" data-zoom="./assets/edition/waic-feishu-identity.webp"><img src="./assets/edition/waic-feishu-identity.webp" alt="参会者身份叙事" width="1816" height="1128" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>产品与人物</b><span>机器人外形与动作反差更容易触发拍摄和转发。求职、创业和参会经历则把观众的关注点延伸到个人机会，适合衔接现场招聘、项目展示等具体需求。</span></p>
+      <h3>对后续 AI 项目的传播建议</h3>
+      <p class="note"><b>品牌曝光</b><span>展会客流增长，线上内容仍集中在媒体和专业创作者。建议将品牌标识与产品实测结果一同植入可分享的体验报告，鼓励观众自主发布。</span></p>
+      <p class="note"><b>行业获客</b><span>面向企业客户，优先呈现真实应用、任务难度和可验证的结果。选题阶段主动挖掘 H4 馆中尚未形成集中声量的创新团队，以演示预约和商务洽谈承接意向客户。</span></p>
+      <div class="gallery " style="--cols:1">
+      <button type="button" aria-label="放大查看：传播趋势与项目启示" class="media-frame media-frame--zoom" data-zoom="./assets/edition/waic-feishu-conclusion.webp"><img src="./assets/edition/waic-feishu-conclusion.webp" alt="传播趋势与项目启示" width="1734" height="1306" loading="lazy" decoding="async"></button>
+      </div>
+    </template>
+
+    <template id="gallery-yimu">
+      <h3>官号栏目规划</h3>
+      <div class="strategy"><div class="gallery " style="--cols:1">
+      <button type="button" aria-label="放大查看：一目科技社媒策划目录" class="media-frame media-frame--zoom" data-zoom="./assets/edition/yimu-outline.webp"><img src="./assets/edition/yimu-outline.webp" alt="一目科技社媒策划目录" width="900" height="950" loading="lazy" decoding="async"></button>
+      </div>
+      <div><p class="note"><b>技术内容</b><span>以实验验证、真实应用和技术解读呈现视触觉能力。在《一手述职 TIME！》中，结合实验条件、操作难点与测试结果，解释机器手如何识别纹理和调节抓握力度。</span></p>
+      <p class="note"><b>IP 内容</b><span>将机器手设定为试用期 90 天的职场新人。以入职、团建和转正串联技术任务，例如将纹理识别设计成团建摸麻将，以职场喜剧呈现技术差异。</span></p>
+      <p class="note"><b>账号策略</b><span>启动期由品牌主号同步承载两类内容，待角色认知和内容产能稳定后，再考虑独立运营 IP 账号。</span></p>
+      </div></div>
+      <h3>客户反馈</h3>
+      <div class="gallery feedback" style="--cols:1">
+      <button type="button" aria-label="放大查看：客户选中「一手」IP 规划" class="media-frame media-frame--zoom" data-zoom="./assets/edition/yimu-feedback.webp"><img src="./assets/edition/yimu-feedback.webp" alt="客户选中「一手」IP 规划" width="920" height="267" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>提案结果</b><span>客户选中「一手」IP 规划。</span></p>
+      <h3>《一手的触觉迭代日志》</h3>
+      <p class="summary">首季分集策划围绕机器手的 90 天试用期展开。角色的职场成长与视触觉任务难度同步递进。</p>
+      <ol class="episodes"><li><small>EP 01</small><div><h4>公司缺人手，所以招了我</h4><p class="note"><b>触觉成像</b><span>面试时关闭外部视觉，「一手」仅凭指腹获取的触觉图像完成测试。</span></p>
+      </div></li>
+      <li><small>EP 02</small><div><h4>我的工程师爸爸</h4><p class="note"><b>研发验证</b><span>工程师以成长档案的形式介绍机器手的结构设计、测试结果和产线数据。</span></p>
+      </div></li>
+      <li><small>EP 03</small><div><h4>老员工想跑路？被实习手识破</h4><p class="note"><b>滑移感知</b><span>大扫除时，「一手」感知到奖杯滑动，及时调整握力，防止奖杯掉落。</span></p>
+      </div></li>
+      <li><small>EP 04</small><div><h4>摸出十三幺，重生之我是雀王</h4><p class="note"><b>纹理识别</b><span>团建麻将局中，「一手」凭牌面的细微凹凸辨识牌型，摸出十三幺。</span></p>
+      </div></li>
+      <li><small>EP 05</small><div><h4>握紧是执念，松弛才是分寸</h4><p class="note"><b>抓握力控制</b><span>面对易变形和易滑落的物品，「一手」需要分别调整抓握力度。</span></p>
+      </div></li>
+      <li><small>EP 06</small><div><h4>过往所有阅历，撑不起下一次相逢</h4><p class="note"><b>材质识别</b><span>工程师换上陌生材料，要求「一手」重新判断软硬、粗糙度与弹性。</span></p>
+      </div></li>
+      <li><small>EP 07</small><div><h4>纵世事冷暖更迭，本心不曾偏移半分</h4><p class="note"><b>低温稳定性</b><span>「一手」轮岗至低温环境，接受感知精度与抓取稳定性测试。</span></p>
+      </div></li>
+      <li><small>EP 08</small><div><h4>我给老板量体温，他红温了</h4><p class="note"><b>精细操作</b><span>面对细小易碎的体温计，「一手」需要根据指腹压力调整握姿，完成递送。</span></p>
+      </div></li>
+      <li><small>EP 09</small><div><h4>转正附加题，我跟这堆拼豆拼了！</h4><p class="note"><b>微小物体抓取</b><span>转正考核新增拼豆任务，要求逐颗抓取、定位并摆放毫米级零件。</span></p>
+      </div></li>
+      <li><small>EP 10</small><div><h4>转正前一周，我找出一个内鬼</h4><p class="note"><b>装配异常检测</b><span>外观相同的样件中，「一手」通过按压时的受力和形变差异识别异常件。</span></p>
+      </div></li>
+      <li><small>EP 11</small><div><h4>实习最后一天，收到一封只有手能读的信</h4><p class="note"><b>微细纹理感知</b><span>「一手」沿纸面凸点逐行触读，在试用期最后一天读出转正通知。</span></p>
+      </div></li>
+      </ol>
+    </template>
+
+    <template id="gallery-chuangjia">
+      <h3>账号定位与主页视觉</h3>
+      <div class="gallery phones compare" style="--cols:2">
+      <button type="button" aria-label="放大查看：主页视觉调整前" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3288.webp"><img src="./assets/edition/IMG_3288.webp" alt="主页视觉调整前" width="1125" height="2436" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：主页视觉调整后" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3285.webp"><img src="./assets/edition/IMG_3285.webp" alt="主页视觉调整后" width="1125" height="2436" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>调整前</b><span>原有笔记以纪录片推荐、微电影片单和备考资讯为主。单篇具备实用价值，但封面风格分散，教师个人特色与机构教学优势缺少持续露出。</span></p>
+      <p class="note"><b>调整后</b><span>湖南导演艺考受众集中，招生依赖长期信任。结合曾创创老师温暖、文艺、愿意走近年轻人的形象，用考生提问引出教师点评。封面统一为纯色底、左对齐标题与右下角剧照，增强账号辨识度。</span></p>
+      <h3>从资料推荐转向考场问题</h3>
+      <div class="gallery phones" style="--cols:2">
+      <button type="button" aria-label="放大查看：6 月笔记阅读量" class="media-frame media-frame--zoom" data-zoom="./assets/edition/之前.webp"><img src="./assets/edition/%E4%B9%8B%E5%89%8D.webp" alt="6 月笔记阅读量" width="1125" height="2436" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：12 月笔记阅读量" class="media-frame media-frame--zoom" data-zoom="./assets/edition/之后.webp"><img src="./assets/edition/%E4%B9%8B%E5%90%8E.webp" alt="12 月笔记阅读量" width="1125" height="2436" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>选题调整</b><span>围绕“统考故事能否用于校考”“考场能否临时发挥”等具体问题，推出考前故事速改系列，连续展示教师点评与修改思路。</span></p>
+      <p class="note"><b>笔记阅读量</b><span>左图 2025 年 6 月，28 次、49 次。右图 2025 年 12 月，198 次、385 次。</span></p>
+      <h2>创家班小红书选题与内容表现</h2>
+      <h3>围绕中传考试节点连续发布</h3>
+      <div class="gallery posts" style="--cols:3">
+      <button type="button" aria-label="放大查看：备考建议" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3277.webp"><img src="./assets/edition/IMG_3277.webp" alt="备考建议" width="555" height="933" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：考试红线" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3274.webp"><img src="./assets/edition/IMG_3274.webp" alt="考试红线" width="555" height="1034" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：当天清单" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3276.webp"><img src="./assets/edition/IMG_3276.webp" alt="当天清单" width="549" height="951" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>考前选题</b><span>按备考节奏连续发布三篇笔记。1 月 20 日回应文史哲备考焦虑，22 日提炼官方文件中的五条考试红线，23 日发布考试当天的自查清单。</span></p>
+      <p class="note"><b>笔记阅读量</b><span>备考建议 1,097 次，考试红线 5,714 次，当天清单 1,989 次。</span></p>
+      <p class="note"><b>内容复盘</b><span>三篇中，考前一天发布的风险提示阅读量最高。封面突出临考风险，标题明确依据和条数，考生能快速判断这篇笔记与第二天考试的关联。</span></p>
+      <h3>以教学拆解和升学服务延续账号价值</h3>
+      <div class="gallery posts" style="--cols:3">
+      <button type="button" aria-label="放大查看：导演自传书单" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3272.webp"><img src="./assets/edition/IMG_3272.webp" alt="导演自传书单" width="570" height="1039" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：故事模板" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3273.webp"><img src="./assets/edition/IMG_3273.webp" alt="故事模板" width="555" height="1011" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：湖南志愿填报" class="media-frame media-frame--zoom" data-zoom="./assets/edition/IMG_3271.webp"><img src="./assets/edition/IMG_3271.webp" alt="湖南志愿填报" width="573" height="1033" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>日常选题</b><span>围绕导演专业阅读、故事写作和湖南志愿填报组织内容。以《给阿嬷的情书》为例，针对考生构思困难，提炼可用于考场写作的故事结构。</span></p>
+      <p class="note"><b>笔记阅读量</b><span>导演自传书单 486 次，故事模板 1,350 次，模拟填报 1,251 次。</span></p>
+    </template>
+
+    <template id="gallery-design">
+      <div class="gallery prints" style="--cols:4">
+      <button type="button" aria-label="放大查看：汇报演出海报" class="media-frame media-frame--zoom" data-zoom="./assets/edition/汇报演出宣传海报.webp"><img src="./assets/edition/%E6%B1%87%E6%8A%A5%E6%BC%94%E5%87%BA%E5%AE%A3%E4%BC%A0%E6%B5%B7%E6%8A%A5.webp" alt="汇报演出海报" width="1150" height="1622" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：招生易拉宝" class="media-frame media-frame--zoom" data-zoom="./assets/edition/招生会场易拉宝设计.webp"><img src="./assets/edition/%E6%8B%9B%E7%94%9F%E4%BC%9A%E5%9C%BA%E6%98%93%E6%8B%89%E5%AE%9D%E8%AE%BE%E8%AE%A1.webp" alt="招生易拉宝" width="1136" height="1604" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：成绩喜报" class="media-frame media-frame--zoom" data-zoom="./assets/edition/成绩喜报1.webp"><img src="./assets/edition/%E6%88%90%E7%BB%A9%E5%96%9C%E6%8A%A51.webp" alt="成绩喜报" width="912" height="1622" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：直播预告" class="media-frame media-frame--zoom" data-zoom="./assets/edition/视频号直播宣传海报1.webp"><img src="./assets/edition/%E8%A7%86%E9%A2%91%E5%8F%B7%E7%9B%B4%E6%92%AD%E5%AE%A3%E4%BC%A0%E6%B5%B7%E6%8A%A51.webp" alt="直播预告" width="674" height="1680" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>活动与招生</b><span>汇报演出海报以舞台主题为主视觉，招生易拉宝集中展示学员寄语，成绩喜报和直播预告分别突出复试资格与预约信息。</span></p>
+      <div class="gallery prints" style="--cols:3">
+      <button type="button" aria-label="放大查看：成绩喜报 2" class="media-frame media-frame--zoom" data-zoom="./assets/edition/成绩喜报2.webp"><img src="./assets/edition/%E6%88%90%E7%BB%A9%E5%96%9C%E6%8A%A52.webp" alt="成绩喜报 2" width="1125" height="1581" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：成绩喜报 3" class="media-frame media-frame--zoom" data-zoom="./assets/edition/成绩喜报3.webp"><img src="./assets/edition/%E6%88%90%E7%BB%A9%E5%96%9C%E6%8A%A53.webp" alt="成绩喜报 3" width="900" height="1622" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：成绩喜报 4" class="media-frame media-frame--zoom" data-zoom="./assets/edition/成绩喜报4.webp"><img src="./assets/edition/%E6%88%90%E7%BB%A9%E5%96%9C%E6%8A%A54.webp" alt="成绩喜报 4" width="904" height="1628" loading="lazy" decoding="async"></button>
+      </div>
+      <div class="gallery prints" style="--cols:2">
+      <button type="button" aria-label="放大查看：直播海报 2" class="media-frame media-frame--zoom" data-zoom="./assets/edition/视频号直播宣传海报2.webp"><img src="./assets/edition/%E8%A7%86%E9%A2%91%E5%8F%B7%E7%9B%B4%E6%92%AD%E5%AE%A3%E4%BC%A0%E6%B5%B7%E6%8A%A52.webp" alt="直播海报 2" width="1202" height="1638" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：直播海报 3" class="media-frame media-frame--zoom" data-zoom="./assets/edition/视频号直播宣传海报3.webp"><img src="./assets/edition/%E8%A7%86%E9%A2%91%E5%8F%B7%E7%9B%B4%E6%92%AD%E5%AE%A3%E4%BC%A0%E6%B5%B7%E6%8A%A53.webp" alt="直播海报 3" width="738" height="1628" loading="lazy" decoding="async"></button>
+      </div>
+      <div class="gallery covers" style="--cols:2">
+      <button type="button" aria-label="放大查看：留名" class="media-frame media-frame--zoom" data-zoom="./assets/edition/公众号封面1.webp"><img src="./assets/edition/%E5%85%AC%E4%BC%97%E5%8F%B7%E5%B0%81%E9%9D%A21.webp" alt="留名" width="2350" height="989" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：年华正好" class="media-frame media-frame--zoom" data-zoom="./assets/edition/公众号封面2.webp"><img src="./assets/edition/%E5%85%AC%E4%BC%97%E5%8F%B7%E5%B0%81%E9%9D%A22.webp" alt="年华正好" width="2350" height="996" loading="lazy" decoding="async"></button>
+      </div>
+      <div class="gallery covers" style="--cols:2">
+      <button type="button" aria-label="放大查看：站在光里说话" class="media-frame media-frame--zoom" data-zoom="./assets/edition/公众号封面3.webp"><img src="./assets/edition/%E5%85%AC%E4%BC%97%E5%8F%B7%E5%B0%81%E9%9D%A23.webp" alt="站在光里说话" width="2350" height="998" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：裂变之间" class="media-frame media-frame--zoom" data-zoom="./assets/edition/公众号封面4.webp"><img src="./assets/edition/%E5%85%AC%E4%BC%97%E5%8F%B7%E5%B0%81%E9%9D%A24.webp" alt="裂变之间" width="2350" height="988" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>公众号封面</b><span>《留名》《年华正好》《站在光里说话》《裂变之间》</span></p>
+      <div class="gallery certificate" style="--cols:2">
+      <button type="button" aria-label="放大查看：结业证书封面" class="media-frame media-frame--zoom" data-zoom="./assets/edition/奖状设计（正面）.webp"><img src="./assets/edition/%E5%A5%96%E7%8A%B6%E8%AE%BE%E8%AE%A1%EF%BC%88%E6%AD%A3%E9%9D%A2%EF%BC%89.webp" alt="结业证书封面" width="1128" height="1614" loading="lazy" decoding="async"></button>
+      <button type="button" aria-label="放大查看：结业证书内页" class="media-frame media-frame--zoom" data-zoom="./assets/edition/奖状设计（背面）.webp"><img src="./assets/edition/%E5%A5%96%E7%8A%B6%E8%AE%BE%E8%AE%A1%EF%BC%88%E8%83%8C%E9%9D%A2%EF%BC%89.webp" alt="结业证书内页" width="1134" height="1622" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="note"><b>结业证书</b><span>准大学生适应力提升营，左为封面，右为证书内页。</span></p>
+    </template>
 
     <noscript>请启用 JavaScript 浏览这个作品集。</noscript>
     <script src="./paper.js" defer></script>

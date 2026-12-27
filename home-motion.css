@@ -3,13 +3,13 @@ body:has(#home-page) .paper__axis { background: #2537496b }
 body:has(#home-page) .paper__trace { opacity: .67 }
 .home-hero {
   --wordmark-left: 5vw;
-  --wordmark-width: min(76vw, 136svh);
+  --wordmark-width: min(78vw, 139svh);
   --wordmark-top: max(101px, calc(28svh - min(5.8vw, 10.5svh)));
   --home-ink: #202226;
   --plane-left: 46vw;
-  --plane-width: 41vw;
+  --plane-width: 43vw;
   --plane-top: max(104px,16svh);
-  --plane-height: calc(100% - var(--plane-top));
+  --plane-height: calc(100% - var(--plane-top) - 8svh);
   --accent: #1647de;
   --coal: #232323;
   --marine: #1337a9;
@@ -17,11 +17,6 @@ body:has(#home-page) .paper__trace { opacity: .67 }
 }
 .home-wordmark svg { stroke-width:9.5; stroke-linecap:butt; stroke-linejoin:miter }
 .home-wordmark--paper { color:#f5f3ef }
-.home-portrait {
-  width:min(28vw,43svh);
-  left:65.5%; bottom:-2svh;
-  translate:-50% 0;
-}
 .signal-print {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
   mask-image:linear-gradient(100deg,#0009 0%,#000 41%,#000a 74%,#000);
@@ -30,7 +25,7 @@ body:has(#home-page) .paper__trace { opacity: .67 }
   position:absolute; left:var(--plane-left); top:var(--plane-top);
   width:var(--plane-width); height:var(--plane-height); pointer-events:none;
   overflow:hidden;
-  clip-path:polygon(0 13%,12% 13%,12% 6%,31% 6%,31% 0,76% 0,76% 8%,92% 8%,92% 14%,100% 14%,100% 100%,0 100%);
+  clip-path:polygon(0 13%,12% 13%,12% 6%,31% 6%,31% 0,76% 0,76% 8%,92% 8%,92% 14%,100% 14%,100% 86%,84% 86%,84% 93%,64% 93%,64% 100%,31% 100%,31% 94%,13% 94%,13% 88%,0 88%);
 }
 .slice-window.back {z-index:0}
 .slice-window.solid {z-index:2}
@@ -57,18 +52,13 @@ body:has(#home-page) .paper__trace { opacity: .67 }
   .stationary-type {animation-name:hold-type}
 }
 @media(min-width:621px) and (max-aspect-ratio: 6/5) {
- .home-portrait {width:40vw; left:68%}
  .home-hero {--plane-left:43vw; --plane-width:54vw; --wordmark-width:83vw; --wordmark-top:28svh; --plane-top:22svh}
  .home-copy {width:36vw}
 }
 @media(max-width:620px) {
  .home-hero {--wordmark-left:4vw;--wordmark-width:84vw;--wordmark-top:max(143px,19svh);
-  --plane-left:46vw; --plane-top:calc(var(--wordmark-top) + 34vw); --plane-width:61vw;
-  min-height:max(100svh,690px)}
- .home-portrait {
-   width:min(69vw,46svh,calc((max(100svh,690px) - var(--wordmark-top) - 47vw - 20px) * .69));
-   left:78%; bottom:-1vh;
- }
+  --plane-left:45vw; --plane-top:calc(var(--wordmark-top) + 30vw); --plane-width:55vw;
+  min-height:max(100svh,560px)}
  .home-mark {top:24px}
  .home-copy {left:5vw; bottom:5vh; width:40vw}
  .home-intro {text-wrap:balance; font-size:12px}
